@@ -1,0 +1,331 @@
+<meta name="dash-one-writer">
+<style>
+.lc{display:flex;flex-direction:column;gap:clamp(32px,5vw,56px);font-family:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;color:var(--color-fg);max-width:1240px;margin-inline:auto}
+.lc-eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.09em;text-transform:uppercase;color:var(--color-fg-muted);margin:0}
+.lc-title{font-family:"Bahnschrift Condensed",Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(34px,6vw,62px);line-height:1.04;margin:6px 0 12px;text-wrap:balance}
+.lc-lead{font-size:clamp(16px,1.7vw,19px);line-height:1.5;max-width:68ch;margin:0;color:var(--color-fg-muted)}
+.lc-lead b,.lc-note b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.lc-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:var(--cds-gap-lg);align-items:stretch}
+.lc-map{margin:0;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.lc-map img{display:block;width:100%;height:auto}
+.lc-map figcaption{padding:var(--cds-pad-md) var(--cds-pad-lg);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45}
+.lc-stats{display:grid;grid-template-rows:repeat(4,1fr);border-block:1px solid var(--color-border-line)}
+.lc-stat{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:var(--cds-pad-md) 0;border-bottom:1px solid var(--color-border-line)}
+.lc-stat:last-child{border-bottom:0}
+.lc-stat-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lc-stat-v{font-family:"Bahnschrift Condensed",Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif;font-size:clamp(34px,4vw,48px);line-height:1.05;font-weight:400}
+.lc-stat-d{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+.lc-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.lc-sec>h2{font-family:"Bahnschrift Condensed",Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:0;text-wrap:balance}
+.lc-note{margin:0;max-width:75ch;line-height:1.55;color:var(--color-fg-muted)}
+.lc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cds-gap-lg)}
+.lc-card{min-width:0;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.lc-card h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.lc-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0;line-height:1.4}
+.lc-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary)}
+.lc-legend span{display:inline-flex;align-items:center;gap:6px}
+.lc-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lc-chart{position:relative;min-height:220px;width:100%}
+.lc-chart svg{display:block;overflow:visible}
+.lc-chart text{font-size:12px;fill:var(--cds-text-secondary);font-family:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+.lc-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.45;white-space:pre-line;z-index:5;max-width:230px;color:var(--color-fg)}
+.lc-scroll{overflow-x:auto}
+.lc-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.lc-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);text-align:right;padding:7px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.lc-table td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.lc-table th:first-child,.lc-table td:first-child{text-align:left}
+.lc-table tr.is-picked td{font-weight:var(--cds-font-weight-medium);background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.lc-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cds-gap-lg)}
+.lc-check{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--color-fg);padding-top:var(--cds-pad-sm)}
+.lc-check h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.lc-check-v{font-family:"Bahnschrift Condensed",Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif;font-size:30px;line-height:1.1}
+.lc-check p{margin:0;font-size:13px;line-height:1.5;color:var(--color-fg-muted)}
+.lc-limits{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;line-height:1.5;color:var(--color-fg-muted)}
+@media (max-width:860px){.lc-hero,.lc-two{grid-template-columns:minmax(0,1fr)}.lc-stats{grid-template-rows:none}.lc-checks,.lc-limits{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="lc">
+  <header id="top">
+    <p class="lc-eyebrow">Machine learning end-semester project · Oregon, USA · 30 m grid</p>
+    <h1 class="lc-title">LandslideCast</h1>
+    <p class="lc-lead">A stacked ensemble ranks Oregon terrain by landslide susceptibility. It reached <b data-draw="fact" data-source="facts" data-field="cv_auc" data-row="0" data-fmt="n3">—</b> AUC on spatially separated test folds and <b data-draw="fact" data-source="facts" data-field="recent_auc" data-row="0" data-fmt="n3">—</b> AUC on held-out recent landslides.</p>
+  </header>
+
+  <section class="lc-hero" id="map">
+    <figure class="lc-map">
+      <img src="/_blob/65f75341e1b873379ca99d06df1e8adf" alt="Map of northwest Oregon near Portland. Dark orange shows steep dissected hills with high susceptibility. Pale areas show flat valley floors with low susceptibility." width="1400" height="1247">
+      <figcaption>Each 25 km block is scored by a LightGBM model that did not train on that block. The view covers <span data-draw="fact" data-source="facts" data-field="map_km2" data-row="0" data-fmt="int">—</span> km² and <span data-draw="fact" data-source="facts" data-field="map_cells" data-row="0" data-fmt="int">—</span> scored cells.</figcaption>
+    </figure>
+    <div class="lc-stats">
+      <div class="lc-stat" id="stat-cv"><span class="lc-stat-k">Spatial cross-validation AUC</span><span class="lc-stat-v" data-draw="fact" data-source="facts" data-field="cv_auc" data-row="0" data-fmt="n3">—</span><span class="lc-stat-d">Mean of 5 folds. 25 km blocks and a 1 km buffer separate train and test data.</span></div>
+      <div class="lc-stat" id="stat-recent"><span class="lc-stat-k">Recent landslide test AUC</span><span class="lc-stat-v" data-draw="fact" data-source="facts" data-field="recent_auc" data-row="0" data-fmt="n3">—</span><span class="lc-stat-d">95% interval <span data-draw="fact" data-source="facts" data-field="recent_low" data-row="0" data-fmt="n3">—</span> to <span data-draw="fact" data-source="facts" data-field="recent_high" data-row="0" data-fmt="n3">—</span>. Events from 2010 to 2023.</span></div>
+      <div class="lc-stat" id="stat-coverage"><span class="lc-stat-k">Conformal coverage, 90% target</span><span class="lc-stat-v" data-draw="fact" data-source="facts" data-field="conformal_coverage" data-row="0" data-fmt="pct1">—</span><span class="lc-stat-d">Share of recent test points whose prediction set holds the true class.</span></div>
+      <div class="lc-stat" id="stat-data"><span class="lc-stat-k">Samples used</span><span class="lc-stat-v" data-draw="fact" data-source="facts" data-field="samples" data-row="0" data-fmt="int">—</span><span class="lc-stat-d"><span data-draw="fact" data-source="facts" data-field="features" data-row="0" data-fmt="int">—</span> terrain, hydrology and land-cover features, plus 33 × 33 CNN patches.</span></div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="models">
+    <h2>The ensemble leads spatial validation by a small margin</h2>
+    <p class="lc-note">The project selected the model with spatial cross-validation only. CNN + tabular fusion scored higher on the recent test, but the selection stayed fixed to keep that test independent.</p>
+    <div class="lc-two">
+      <div class="lc-card" id="model-chart-card">
+        <h3>AUC by model</h3>
+        <p class="lc-sub">Lines show the 95% interval on the recent test. The axis starts at 0.70.</p>
+        <div class="lc-legend"><span><i data-swatch="0"></i>Spatial CV</span><span><i data-swatch="1"></i>Recent test</span></div>
+        <div class="lc-chart" id="model-chart" data-draw="models" data-source="leaderboard"></div>
+      </div>
+      <div class="lc-card" id="model-table-card">
+        <h3>Leaderboard</h3>
+        <p class="lc-sub">Sorted by spatial CV AUC. The bold row is the selected model.</p>
+        <div class="lc-scroll"><table class="lc-table" data-source="leaderboard" data-row-key="label">
+          <thead><tr><th data-field="label">Model</th><th data-field="cv_auc">CV AUC</th><th data-field="cv_pr">CV PR-AUC</th><th data-field="cv_mcc">CV MCC</th><th data-field="recent_auc">Recent AUC</th><th data-field="recent_pr">Recent PR-AUC</th></tr></thead>
+          <tbody data-draw="board"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="recent">
+    <h2>The top 20% of risk scores capture most recent landslides</h2>
+    <p class="lc-note">Recent test negatives are nearby non-landslide points. The capture rates therefore compare landslides with local terrain, not with all of Oregon.</p>
+    <div class="lc-two">
+      <div class="lc-card" id="roc-card">
+        <h3>ROC curves on recent landslides</h3>
+        <p class="lc-sub"><span data-draw="fact" data-source="facts" data-field="recent_positive" data-row="0" data-fmt="int">—</span> landslides and <span data-draw="fact" data-source="facts" data-field="recent_negative" data-row="0" data-fmt="int">—</span> non-landslide points.</p>
+        <div class="lc-legend"><span><i data-swatch="0"></i>Stacked ensemble</span><span><i data-swatch="1"></i>Logistic regression</span><span><i data-swatch="2"></i>Slope baseline</span></div>
+        <div class="lc-chart" id="roc-chart" data-draw="roc" data-source="roc" style="min-height:320px"></div>
+      </div>
+      <div class="lc-card" id="capture-card">
+        <h3>Recent landslides captured</h3>
+        <p class="lc-sub">Share of landslides above each top-risk threshold of nearby non-landslide land.</p>
+        <div class="lc-chart" id="capture-chart" data-draw="capture" data-source="capture"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="drivers">
+    <h2>Multi-scale terrain shape drives the prediction</h2>
+    <p class="lc-note">Local roughness and 450 m slope have the largest SHAP effects. The ablation shows the same result: multi-scale relief adds the largest AUC gain.</p>
+    <div class="lc-two">
+      <div class="lc-card" id="shap-card">
+        <h3>Top 12 features by mean absolute SHAP</h3>
+        <p class="lc-sub">LightGBM contributions in log-odds.</p>
+        <div class="lc-chart" id="shap-chart" data-draw="shap" data-source="shap" style="min-height:360px"></div>
+      </div>
+      <div class="lc-card" id="ablation-card">
+        <h3>AUC as feature groups are added</h3>
+        <p class="lc-sub">LightGBM with spatial CV. The axis starts at 0.70.</p>
+        <div class="lc-chart" id="ablation-chart" data-draw="ablation" data-source="ablation"></div>
+        <h3>Performance by landslide subgroup</h3>
+        <p class="lc-sub">Stacked ensemble, spatial CV AUC. The axis starts at 0.80.</p>
+        <div class="lc-chart" id="subgroup-chart" data-draw="subgroups" data-source="subgroups"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="classes">
+    <h2>Higher map classes hold more mapped landslide cells</h2>
+    <p class="lc-note">The High and Very high classes cover <b data-draw="fact" data-source="facts" data-field="map_high_area" data-row="0" data-fmt="pct1">—</b> of the map and hold <b data-draw="fact" data-source="facts" data-field="map_high_capture" data-row="0" data-fmt="pct1">—</b> of mapped landslide cells. The all-cell AUC is <b data-draw="fact" data-source="facts" data-field="map_pixel_auc" data-row="0" data-fmt="n3">—</b>, lower than the sample AUC because every cell counts, including deposit edges and steep unmapped slopes.</p>
+    <div class="lc-two">
+      <div class="lc-card" id="class-chart-card">
+        <h3>Frequency ratio by susceptibility class</h3>
+        <p class="lc-sub">A value above 1 means more landslide cells than the map average.</p>
+        <div class="lc-chart" id="class-chart" data-draw="classes" data-source="risk_classes"></div>
+      </div>
+      <div class="lc-card" id="class-table-card">
+        <h3>Class statistics</h3>
+        <p class="lc-sub">All scored cells in the map view.</p>
+        <div class="lc-scroll"><table class="lc-table" data-source="risk_classes" data-row-key="class">
+          <thead><tr><th data-field="class">Class</th><th data-field="area_share">Area</th><th data-field="landslide_cell_rate">Landslide rate</th><th data-field="share_of_landslide_cells">Landslide cells</th><th data-field="frequency_ratio">Freq. ratio</th></tr></thead>
+          <tbody data-draw="classtable"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="checks">
+    <h2>Checks against false performance</h2>
+    <div class="lc-checks">
+      <div class="lc-check" id="check-perm"><h3>Label permutation</h3><span class="lc-check-v" data-draw="fact" data-source="facts" data-field="perm_mean" data-row="0" data-fmt="n3">—</span><p>Mean AUC over 10 label shuffles. The range is <span data-draw="fact" data-source="facts" data-field="perm_min" data-row="0" data-fmt="n3">—</span> to <span data-draw="fact" data-source="facts" data-field="perm_max" data-row="0" data-fmt="n3">—</span>, so the pipeline finds no signal in random labels.</p></div>
+      <div class="lc-check" id="check-leak"><h3>Spatial leakage</h3><span class="lc-check-v">+<span data-draw="fact" data-source="facts" data-field="random_cv_optimism" data-row="0" data-fmt="n3">—</span></span><p>Random folds report this much extra AUC for LightGBM. The project reports the lower spatial score.</p></div>
+      <div class="lc-check" id="check-conformal"><h3>Uncertainty</h3><span class="lc-check-v" data-draw="fact" data-source="facts" data-field="conformal_uncertain" data-row="0" data-fmt="pct1">—</span><p>Recent test points flagged as uncertain. Landslide coverage is <span data-draw="fact" data-source="facts" data-field="conformal_landslide" data-row="0" data-fmt="pct1">—</span>, below the 90% target.</p></div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="limits">
+    <h2>Limits of this model</h2>
+    <ul class="lc-limits">
+      <li>Scores show relative susceptibility. They are not the probability of a landslide in a given year.</li>
+      <li>The DEM shows terrain after failure, so the model partly recognizes existing landslide shapes.</li>
+      <li>The recent set is held out by event date, but it is not a strict future forecast.</li>
+      <li>Recent events cluster near Portland and along roads, so the test does not represent all of Oregon.</li>
+      <li>The model has no rainfall, geology or fault inputs.</li>
+      <li>Copernicus GLO-30 is a surface model, so tree canopy affects some terrain values.</li>
+      <li>The map uses LightGBM for speed. It does not use the full stacked ensemble.</li>
+      <li>The stacked ensemble gain over single models is small.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-swatch]').forEach((el) => { el.style.background = dash.colors[+el.dataset.swatch]; });
+  const F = { n3: d3.format('.3f'), n2: d3.format('.2f'), pct0: d3.format('.0%'), pct1: d3.format('.1%'), int: d3.format(',.0f') };
+  const NAME = { 'add: basic terrain': 'Basic terrain', 'add: curvature': '+ Curvature', 'add: multi-scale relief': '+ Multi-scale relief', 'add: hydrology': '+ Hydrology', 'add: land cover': '+ Land cover' };
+
+  function state(el, d) {
+    if (d.status === 'ok') return true;
+    el.replaceChildren();
+    if (d.status === 'error') { const p = document.createElement('p'); p.className = 'lc-sub'; p.textContent = 'This chart could not load its data.'; el.append(p); }
+    return false;
+  }
+  function tooltip(el) {
+    const t = document.createElement('div'); t.className = 'lc-tip'; t.hidden = true; el.append(t);
+    return {
+      show(ev, text) {
+        t.textContent = text; t.hidden = false;
+        const b = el.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+        const left = Math.min(Math.max(0, x + 12), Math.max(0, b.width - t.offsetWidth));
+        t.style.left = left + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 8) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  function labelWidth(svg, labels) {
+    const probe = svg.append('text'); let w = 0;
+    labels.forEach((s) => { probe.text(s); w = Math.max(w, probe.node().getComputedTextLength()); });
+    probe.remove(); return Math.ceil(w) + 10;
+  }
+  function frame(el, h, aria) {
+    el.replaceChildren();
+    const width = Math.max(260, el.clientWidth || 520);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', h).attr('viewBox', `0 0 ${width} ${h}`).attr('role', 'img').attr('aria-label', aria);
+    return { svg, width };
+  }
+  function grid(svg, x, top, bottom, n, fmt) {
+    x.ticks(n).forEach((v) => {
+      svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', top).attr('y2', bottom).style('stroke', 'var(--cds-chart-grid)');
+      svg.append('text').attr('x', x(v)).attr('y', bottom + 16).attr('text-anchor', 'middle').text(fmt(v));
+    });
+  }
+
+  function dots(el, rows, o) {
+    const rowH = o.rowH || 30, h = rows.length * rowH + 28;
+    const { svg, width } = frame(el, h, o.aria);
+    const left = Math.min(labelWidth(svg, rows.map((r) => r.__label)), width * .46), right = 44;
+    const x = d3.scaleLinear().domain(o.domain).range([left, width - right]);
+    const n = width < 420 ? 3 : 5; grid(svg, x, 0, h - 24, n, F.n2);
+    const tip = tooltip(el);
+    rows.forEach((r, i) => {
+      const y = i * rowH + rowH / 2, g = svg.append('g');
+      g.append('text').attr('x', left - 8).attr('y', y + 4).attr('text-anchor', 'end').text(r.__label);
+      o.series.forEach((s) => {
+        if (s.low) g.append('line').attr('x1', x(+r[s.low])).attr('x2', x(+r[s.high])).attr('y1', y).attr('y2', y).style('stroke', dash.colors[s.c]).style('stroke-width', 2);
+        g.append('circle').attr('cx', x(+r[s.key])).attr('cy', y).attr('r', 5).style('fill', dash.colors[s.c]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+      });
+      const end = Math.max(...o.series.map((s) => +r[s.high || s.key]));
+      if (o.series.length === 1) g.append('text').attr('x', Math.min(x(end) + 9, width - 36)).attr('y', y + 4).text(F.n3(+r[o.series[0].key]));
+      g.append('rect').attr('x', 0).attr('y', y - rowH / 2).attr('width', width).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (ev) => tip.show(ev, o.tip(r))).on('pointerleave', tip.hide);
+    });
+  }
+  function bars(el, rows, o) {
+    const rowH = o.rowH || 30, h = rows.length * rowH + 28;
+    const { svg, width } = frame(el, h, o.aria);
+    const left = Math.min(labelWidth(svg, rows.map((r) => r.__label)), width * .5), right = 52;
+    const x = d3.scaleLinear().domain([0, o.max]).range([left, width - right]);
+    grid(svg, x, 0, h - 24, width < 420 ? 3 : 5, o.tickFmt);
+    const tip = tooltip(el);
+    rows.forEach((r, i) => {
+      const y = i * rowH + 6, bh = rowH - 12, v = +r[o.key], g = svg.append('g');
+      g.append('text').attr('x', left - 8).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').text(r.__label);
+      const w = Math.max(1, x(v) - left);
+      g.append('path').attr('d', `M${left},${y}h${Math.max(0, w - 4)}a4,4 0 0 1 4,4v${bh - 8}a4,4 0 0 1 -4,4h${-Math.max(0, w - 4)}z`).style('fill', dash.colors[0]);
+      g.append('text').attr('x', x(v) + 6).attr('y', y + bh / 2 + 4).text(o.fmt(v));
+      g.append('rect').attr('x', 0).attr('y', i * rowH).attr('width', width).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (ev) => tip.show(ev, o.tip(r))).on('pointerleave', tip.hide);
+    });
+    if (o.ref != null) svg.append('line').attr('x1', x(o.ref)).attr('x2', x(o.ref)).attr('y1', 0).attr('y2', h - 24).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '4 3').style('pointer-events', 'none');
+  }
+
+  dash.draw('fact', (el) => {
+    const d = dash.data('facts');
+    el.textContent = d.status === 'ok' && d.data[0] ? F[el.dataset.fmt](+d.data[0][el.dataset.field]) : '—';
+  });
+  dash.draw('models', (el) => {
+    const d = dash.data('leaderboard'); if (!state(el, d)) return;
+    const rows = d.data.map((r) => ({ ...r, __label: r.label }));
+    dots(el, rows, { domain: [.7, .92], aria: 'Dot plot of spatial CV AUC and recent test AUC for 7 models.',
+      series: [{ key: 'cv_auc', c: 0 }, { key: 'recent_auc', low: 'recent_low', high: 'recent_high', c: 1 }],
+      tip: (r) => `${r.label}\nSpatial CV ${F.n3(+r.cv_auc)}\nRecent ${F.n3(+r.recent_auc)} [${F.n3(+r.recent_low)}, ${F.n3(+r.recent_high)}]` });
+  });
+  dash.draw('board', (el) => {
+    const d = dash.data('leaderboard'); el.replaceChildren(); if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = el.insertRow(); if (r.selected === 'True') tr.className = 'is-picked';
+      tr.insertCell().textContent = r.label;
+      ['cv_auc', 'cv_pr', 'cv_mcc', 'recent_auc', 'recent_pr'].forEach((k) => { tr.insertCell().textContent = F.n3(+r[k]); });
+    });
+  });
+  dash.draw('roc', (el) => {
+    const d = dash.data('roc'); if (!state(el, d)) return;
+    const h = Math.min(380, Math.max(300, (el.clientWidth || 500) * .72));
+    const { svg, width } = frame(el, h, 'ROC curves for the stacked ensemble, logistic regression and slope baseline on recent landslides.');
+    const m = { l: 56, r: 10, t: 6, b: 38 };
+    const x = d3.scaleLinear().domain([0, 1]).range([m.l, width - m.r]), y = d3.scaleLinear().domain([0, 1]).range([h - m.b, m.t]);
+    x.ticks(5).forEach((v) => { svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', h - m.b).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', x(v)).attr('y', h - m.b + 15).attr('text-anchor', 'middle').text(F.n2(v)); });
+    y.ticks(5).forEach((v) => { svg.append('line').attr('x1', m.l).attr('x2', width - m.r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(F.n2(v)); });
+    svg.append('text').attr('x', (m.l + width - m.r) / 2).attr('y', h - 4).attr('text-anchor', 'middle').text('False positive rate');
+    svg.append('text').attr('transform', `translate(11,${(m.t + h - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text('True positive rate');
+    svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(1)).attr('y2', y(1)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    const names = ['Stacked ensemble', 'Logistic regression', 'Slope baseline'];
+    const by = names.map((n) => d.data.filter((r) => r.model === n).map((r) => ({ fpr: +r.fpr, tpr: +r.tpr })));
+    const line = d3.line().x((p) => x(p.fpr)).y((p) => y(p.tpr));
+    by.slice().reverse().forEach((pts, i) => svg.append('path').attr('d', line(pts)).style('fill', 'none').style('stroke', dash.colors[names.length - 1 - i]).style('stroke-width', 2));
+    const cross = svg.append('line').attr('y1', m.t).attr('y2', h - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+    const tip = tooltip(el);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', width - m.l - m.r).attr('height', h - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev), i = Math.round(Math.max(0, Math.min(1, x.invert(px))) * 50);
+        cross.attr('x1', x(by[0][i].fpr)).attr('x2', x(by[0][i].fpr)).style('opacity', 1);
+        tip.show(ev, `False positive rate ${F.n2(by[0][i].fpr)}\n` + names.map((n, k) => `${n} ${F.pct1(by[k][i].tpr)}`).join('\n'));
+      }).on('pointerleave', () => { cross.style('opacity', 0); tip.hide(); });
+  });
+  dash.draw('capture', (el) => {
+    const d = dash.data('capture'); if (!state(el, d)) return;
+    bars(el, d.data.map((r) => ({ ...r, __label: `Top ${r.top_share}%` })), { key: 'captured', max: 1, fmt: F.pct1, tickFmt: F.pct0, rowH: 44, aria: 'Bars show recent landslides captured by top risk share.',
+      tip: (r) => `Top ${r.top_share}% of risk\n${F.pct1(+r.captured)} of recent landslides` });
+  });
+  dash.draw('shap', (el) => {
+    const d = dash.data('shap'); if (!state(el, d)) return;
+    const rows = d.data.slice(0, 12).map((r) => ({ ...r, __label: r.feature }));
+    bars(el, rows, { key: 'mean_abs_shap', max: d3.max(rows, (r) => +r.mean_abs_shap) * 1.04, fmt: F.n3, tickFmt: F.n2, rowH: 28, aria: 'Bars show the 12 features with the largest mean absolute SHAP value.',
+      tip: (r) => `${r.feature}\nGroup: ${r.group}\nMean |SHAP| ${F.n3(+r.mean_abs_shap)}` });
+  });
+  dash.draw('ablation', (el) => {
+    const d = dash.data('ablation'); if (!state(el, d)) return;
+    const rows = d.data.filter((r) => r.kind === 'add').map((r) => ({ ...r, __label: NAME[r.config] || r.config }));
+    dots(el, rows, { domain: [.7, .92], aria: 'Dot plot of spatial CV AUC as feature groups are added.', series: [{ key: 'cv_auc', c: 0 }],
+      tip: (r) => `${r.__label}\n${r.n_features} features\nSpatial CV ${F.n3(+r.cv_auc)}\nRecent ${F.n3(+r.recent_auc)}` });
+  });
+  dash.draw('subgroups', (el) => {
+    const d = dash.data('subgroups'); if (!state(el, d)) return;
+    const rows = d.data.map((r) => ({ ...r, __label: r.group === 'Mapping confidence' ? `${r.name} confidence` : r.name }));
+    dots(el, rows, { domain: [.8, .96], rowH: 25, aria: 'Dot plot of AUC by movement type, mapping confidence and deposit size.', series: [{ key: 'auc', c: 0 }],
+      tip: (r) => `${r.group}: ${r.name}\nAUC ${F.n3(+r.auc)}\n${F.int(+r.n)} samples` });
+  });
+  dash.draw('classes', (el) => {
+    const d = dash.data('risk_classes'); if (!state(el, d)) return;
+    bars(el, d.data.map((r) => ({ ...r, __label: r.class })), { key: 'frequency_ratio', max: 2, ref: 1, fmt: F.n2, tickFmt: F.n2, rowH: 38, aria: 'Bars show the frequency ratio for 5 susceptibility classes. The ratio rises from very low to very high.',
+      tip: (r) => `${r.class}\nFrequency ratio ${F.n2(+r.frequency_ratio)}\nLandslide rate ${F.pct1(+r.landslide_cell_rate)}` });
+  });
+  dash.draw('classtable', (el) => {
+    const d = dash.data('risk_classes'); el.replaceChildren(); if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = el.insertRow(); tr.insertCell().textContent = r.class;
+      ['area_share', 'landslide_cell_rate', 'share_of_landslide_cells'].forEach((k) => { tr.insertCell().textContent = F.pct1(+r[k]); });
+      tr.insertCell().textContent = F.n2(+r.frequency_ratio);
+    });
+  });
+})();
+</script>

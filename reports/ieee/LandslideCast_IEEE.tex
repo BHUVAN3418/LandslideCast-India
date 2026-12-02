@@ -1,0 +1,156 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{LandslideCast: National Landslide Susceptibility Mapping of India at 450\,m with a Cascade-Forward Network and a Stacked Ensemble}
+
+\author{\IEEEauthorblockN{[Author name]}
+\IEEEauthorblockA{[Department], [Institution]\\
+[City], India}}
+
+\maketitle
+
+\begin{abstract}
+We map landslide susceptibility for all of India on one 450\,m grid of 15{,}504{,}139 land cells. The labels are 30{,}810 records from the Geological Survey of India (GSI) national inventory, and the inputs are 24 terrain, climate, land-cover, geology, seismic and access variables. Four base models (logistic regression, random forest, LightGBM and a cascade-forward neural network trained with Levenberg-Marquardt, as in MATLAB \texttt{cascadeforwardnet}) feed a logistic meta-model. Under spatial block cross-validation, the stacked ensemble reaches an AUC of 0.970 on all land and 0.955 on hilly land. Harder tests give lower scores: 0.819 in hilly land when the Western Ghats are held out, and 0.763 on 255 independent NASA landslide points in hilly land. Road distance is the strongest variable, which shows survey bias; without it, the NASA hilly AUC falls to 0.724, but district ranks keep a Spearman correlation of 0.98. The four base models disagree on 12.2\% of the land, and the ensemble AUC on these contested cells is 0.832. Meghalaya is the most susceptible state and Kalimpong (West Bengal) the most susceptible district. We release the code, the training table, the maps and an offline dashboard.
+\end{abstract}
+
+\begin{IEEEkeywords}
+landslide susceptibility, cascade-forward neural network, Levenberg-Marquardt, stacked ensemble, spatial cross-validation, India, uncertainty
+\end{IEEEkeywords}
+
+\section{Introduction}
+Landslides cause loss of life and damage to roads and settlements in India every monsoon, mostly in the Himalaya, the Northeast hills and the Western Ghats. A susceptibility map shows where a landslide can start; it does not show when. Planners use such maps to rank districts for field surveys, early warning and road design.
+
+This work follows MathWorks Challenge Project 228, which asks for a cascade-forward neural network trained on spatial predictors. We first built the pipeline on a well-mapped pilot area in Oregon, USA, and then applied it to all of India. Our contributions are:
+\begin{enumerate}
+\item a national 450\,m susceptibility map built from the GSI inventory and 24 open variables;
+\item a Python copy of MATLAB \texttt{cascadeforwardnet} and \texttt{trainlm}, inside a stacked ensemble;
+\item a validation ladder of 17 tests, including region hold-outs and an independent NASA catalogue;
+\item explicit measures of survey bias (road distance) and of model disagreement.
+\end{enumerate}
+
+\section{Data}
+\subsection{Labels}
+The GSI national landslide inventory gives 30{,}842 records, of which 30{,}810 fall on Indian land~\cite{gsi}. Records in the same 450\,m cell count once, which gives 21{,}329 landslide cells. The NASA Global Landslide Catalog~\cite{kirschbaum2010,kirschbaum2015} supplies 255 independent test points that lie away from GSI records.
+
+\subsection{Predictors}
+All layers use one grid in EPSG:7755 with $7{,}262 \times 6{,}358$ cells of 450\,m. Terrain variables (elevation, slope, aspect, curvatures, TPI, roughness, local relief, TWI, SPI) come from the Copernicus GLO-90 DEM, computed at 90\,m and averaged to 450\,m. Land-cover fractions come from ESA WorldCover 2021~\cite{worldcover}, and mean annual rainfall for 2001--2020 from CHIRPS~\cite{chirps}. Geology and lineaments come from GSI, active faults from GEM, seismic zones from BIS IS~1893, earthquakes from GSI, rivers from India-WRIS, and roads from MoRTH and PMGSY. This gives 24 variables and 30 network inputs after encoding.
+
+\subsection{Sampling}
+Non-landslide cells lie at least 3 cells (1.35\,km) from any record. Half come from all of India and half from hilly land (local relief of 300\,m or more), with 2 negatives for each landslide cell. Hilly negatives stop the model from learning only ``hill versus plain''.
+
+\section{Method}
+\subsection{Cascade-forward network}
+The network copies MATLAB \texttt{cascadeforwardnet}: each layer receives the inputs and the outputs of all earlier layers. It has hidden layers of 12 and 6 tanh units and 679 weights. Training uses Levenberg-Marquardt~\cite{hagan1994} on the mean squared error, as in \texttt{trainlm}, in float64 on a GPU, and stops after 6 validation failures. The map uses the mean of 3 seeds.
+
+\subsection{Stacked ensemble}
+Logistic regression, a random forest~\cite{breiman2001}, LightGBM~\cite{ke2017} and the cascade network give out-of-fold scores. A logistic meta-model~\cite{wolpert1992} combines them with weights 0.034, 0.434, 0.384 and 0.133.
+
+\subsection{Validation}
+We use spatial block cross-validation~\cite{roberts2017} with 100\,km blocks and a 10\,km buffer, and select models by the AUC on hilly land. Hard tests hold out 3 regions, test on events from 2018 onward, and test on the NASA catalogue. Controls include a slope-only baseline and shuffled labels. SHAP values~\cite{lundberg2017} explain the LightGBM model.
+
+\subsection{Model agreement}
+For each cell, we count the base models that put it in their own top 15\% of land (0 to 4 votes). A cell with 1 to 3 votes is \emph{contested}.
+
+\section{Results}
+\begin{table}[t]
+\caption{Spatial cross-validation scores}
+\label{tab:models}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & AUC & Hilly AUC & PR-AUC & Brier\\
+\midrule
+Stacked ensemble & 0.970 & 0.955 & 0.922 & 0.061\\
+LightGBM & 0.969 & 0.953 & 0.921 & 0.065\\
+Random forest & 0.968 & 0.952 & 0.914 & 0.065\\
+Cascade network & 0.965 & 0.950 & 0.916 & 0.067\\
+Logistic regression & 0.953 & 0.935 & 0.891 & 0.079\\
+Slope only & 0.670 & 0.499 & 0.407 & 0.231\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Hard tests (ensemble unless stated)}
+\label{tab:hard}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & Cells & AUC & Hilly AUC\\
+\midrule
+Hold out Western Himalaya & 9{,}487 & 0.960 & 0.960\\
+Hold out E. Himalaya and NE & 7{,}438 & 0.915 & 0.914\\
+Hold out Western Ghats & 4{,}370 & 0.903 & 0.819\\
+Events from 2018 onward & 482 & 0.882 & 0.868\\
+NASA catalogue & 255 & 0.908 & 0.763\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model scores}
+Table~\ref{tab:models} shows that all 4 base models score close, and the cascade network is within 0.005 hilly AUC of the best one. Slope alone has no skill in hilly land (0.499).
+
+\subsection{Hard tests}
+Table~\ref{tab:hard} and Fig.~\ref{fig:ladder} show that scores fall as the test data moves away from the training data. The Western Ghats test is the hardest, because their landslides form in laterite and gneiss under heavy monsoon rain, unlike the Himalaya. We take the NASA hilly AUC of 0.763 as the honest estimate for new places.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_validation_ladder.png}
+\caption{Validation ladder. Each row is one test; red rings mark results under 0.85.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{Map and rankings}
+The 5 classes use fixed shares of land. Out of fold, the top 15\% of land holds 99.5\% of landslide cells and the top 5\% holds 89.0\% (frequency ratio 17.8). Meghalaya has the highest mean state score (0.500, with 99.5\% of its land in the high classes), and Kalimpong the highest district score (0.848).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_india_classes.png}
+\caption{Landslide susceptibility of India in 5 classes at 450\,m.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Survey bias}
+Road distance has the largest mean absolute SHAP value (1.70), almost twice that of rainfall (0.93). GSI teams map many landslides along roads, so part of this signal is survey effort. Without road distance, the hilly AUC in cross-validation falls from 0.954 to 0.904 and the NASA hilly AUC from 0.763 to 0.724. District ranks keep a Spearman correlation of 0.98, and 17 of the top 25 districts stay in the top 25.
+
+\subsection{Model agreement}
+95.8\% of held-out landslide cells get all 4 votes. The models disagree on 12.2\% of all land and 20.5\% of hilly land, and 36.6\% of the high classes are contested. On contested cells the ensemble AUC falls to 0.832 (Fig.~\ref{fig:agree}). The most contested areas are the Andaman and Nicobar Islands, the Manipur valley and the Assam plains, which have few records and terrain unlike the Himalaya.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_india_agreement.png}
+\caption{Number of base models that put each cell in their top 15\% of land.}
+\label{fig:agree}
+\end{figure}
+
+\section{Limits}
+The score is relative susceptibility, not an annual probability. The GSI inventory follows survey effort and roads. A 450\,m cell cannot resolve a single slope or road cut. Contested cells need field checks before any use. The project runs in Python because the available MATLAB licence has no Deep Learning or Mapping Toolbox. The map is not an official hazard map, and LGD boundaries are not the official Survey of India map.
+
+\section{Conclusion}
+A stacked ensemble with a MATLAB-style cascade network ranks Indian districts by landslide susceptibility with strong spatial cross-validation scores. Independent and region hold-out tests give lower but useful scores, and the ranking survives the removal of road distance. We recommend the map for ranking districts for field checks, together with the agreement layer, and not for clearing individual slopes.
+
+\section*{Data and code availability}
+Code, the training table, the maps and an offline dashboard are in the project repository. Raw layers can be downloaded with the included scripts.
+
+\begin{thebibliography}{10}
+\bibitem{gsi} Geological Survey of India, ``National Landslide Inventory,'' Bhukosh portal, 2023.
+\bibitem{kirschbaum2010} D.~B. Kirschbaum, R.~Adler, Y.~Hong, S.~Hill, and A.~Lerner-Lam, ``A global landslide catalog for hazard applications: method, results, and limitations,'' \emph{Natural Hazards}, vol.~52, pp.~561--575, 2010.
+\bibitem{kirschbaum2015} D.~Kirschbaum, T.~Stanley, and Y.~Zhou, ``Spatial and temporal analysis of a global landslide catalog,'' \emph{Geomorphology}, vol.~249, pp.~4--15, 2015.
+\bibitem{worldcover} D.~Zanaga \emph{et~al.}, ``ESA WorldCover 10\,m 2021 v200,'' Zenodo, 2022.
+\bibitem{chirps} C.~Funk \emph{et~al.}, ``The climate hazards infrared precipitation with stations---a new environmental record for monitoring extremes,'' \emph{Scientific Data}, vol.~2, 150066, 2015.
+\bibitem{hagan1994} M.~T. Hagan and M.~B. Menhaj, ``Training feedforward networks with the Marquardt algorithm,'' \emph{IEEE Trans. Neural Netw.}, vol.~5, no.~6, pp.~989--993, 1994.
+\bibitem{breiman2001} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, pp.~5--32, 2001.
+\bibitem{ke2017} G.~Ke \emph{et~al.}, ``LightGBM: a highly efficient gradient boosting decision tree,'' in \emph{Proc. NeurIPS}, 2017, pp.~3146--3154.
+\bibitem{wolpert1992} D.~H. Wolpert, ``Stacked generalization,'' \emph{Neural Networks}, vol.~5, no.~2, pp.~241--259, 1992.
+\bibitem{roberts2017} D.~R. Roberts \emph{et~al.}, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol.~40, pp.~913--929, 2017.
+\bibitem{lundberg2017} S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Proc. NeurIPS}, 2017, pp.~4765--4774.
+\end{thebibliography}
+
+\end{document}

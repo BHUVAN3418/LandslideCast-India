@@ -1,0 +1,13 @@
+group,name,n,auc
+Movement type,Debris flow,9681,0.930771
+Movement type,Earth flow,5967,0.875123
+Movement type,Rock slide,9202,0.876784
+Movement type,Complex,6933,0.896807
+Movement type,Unknown type,15409,0.852979
+Mapping confidence,High,12409,0.907014
+Mapping confidence,Moderate,17083,0.895842
+Mapping confidence,Low,4160,0.862683
+Deposit size,0.09-0.3 ha,11142,0.892604
+Deposit size,0.3-1 ha,12913,0.892856
+Deposit size,1-5 ha,14136,0.889135
+Deposit size,>5 ha,11036,0.850694

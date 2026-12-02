@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "LandslideCast: National Landslide Susceptibility Mapping of India at 450 m"
+type: software
+authors:
+  - name: "The LandslideCast authors"
+date-released: 2026-12-02
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/BHUVAN3418/LandslideCast-India"
+url: "https://landslidecast-india.pages.dev"
+keywords:
+  - landslide susceptibility
+  - India
+  - cascade-forward neural network
+  - stacked ensemble
+  - spatial cross-validation

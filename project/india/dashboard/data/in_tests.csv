@@ -1,0 +1,5 @@
+test,kind,landslide_cells,auc,hilly_auc,cascade_auc
+Hold out Western Himalaya,Region,9487,0.9602,0.96,0.9572
+Hold out Eastern Himalaya and Northeast,Region,7438,0.915,0.9135,0.9162
+Hold out Western Ghats and South,Region,4370,0.9034,0.8193,0.8719
+Events from 2018 onward,Time,482,0.8823,0.8682,0.858

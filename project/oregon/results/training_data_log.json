@@ -1,0 +1,39 @@
+{
+  "rows_before_water_filter": 100703,
+  "removed_water_or_sea_level": 1830,
+  "removed_by_split_label": {
+    "cv_0": 1665,
+    "cv_1": 31,
+    "recent_test_0": 133,
+    "recent_test_1": 1
+  },
+  "rows_used": 98873,
+  "n_features": 25,
+  "features": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "plan_curvature",
+    "profile_curvature",
+    "curvature",
+    "tpi_150m",
+    "tpi_450m",
+    "tpi_1530m",
+    "roughness_150m",
+    "relief_450m",
+    "relief_1530m",
+    "slope_mean_450m",
+    "twi",
+    "spi",
+    "log_flow_area",
+    "stream_distance",
+    "lc_tree_450m",
+    "lc_shrub_450m",
+    "lc_grass_450m",
+    "lc_crop_450m",
+    "lc_built_450m",
+    "lc_bare_450m",
+    "lc_water_450m"
+  ]
+}

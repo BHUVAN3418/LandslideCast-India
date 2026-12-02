@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Raw and intermediate data (download with the scripts)
+project/india/data/*
+!project/india/data/grid/
+project/india/data/grid/*
+!project/india/data/grid/grid_meta.json
+project/oregon/data/
+*.npy
+
+# Local tools and editors
+.edge-print-profile/
+.wrangler/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool caches
+.impeccable/

@@ -1,0 +1,23 @@
+{
+  "domain_km2": 28967.4,
+  "deposits_raw": 71318,
+  "deposits_after_dedup": 70626,
+  "deposits_in_domain": 59063,
+  "positives": 50880,
+  "historic_raw": 15377,
+  "recent_events": 338,
+  "train_removed_near_recent_test": 3085,
+  "cv_samples": 98675,
+  "cv_positives": 49258,
+  "cv_negatives": 49417,
+  "recent_test_positives": 338,
+  "recent_test_negatives": 1690,
+  "spatial_blocks": 135,
+  "fold_positives": {
+    "0": 9852,
+    "1": 9852,
+    "2": 9852,
+    "3": 9851,
+    "4": 9851
+  }
+}

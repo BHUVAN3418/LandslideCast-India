@@ -1,0 +1,31 @@
+rank,district,state,lat,lon,score_10km,gsi_records_within_10km
+1,Idukki,Kerala,10.0002,77.0337,0.982881,330
+2,Darjeeling,West Bengal,26.8805,88.3019,0.97037,255
+3,Tehri Garhwal,Uttarakhand,30.5442,77.9836,0.956849,111
+4,Sirmaur,Himachal Pradesh,30.6068,77.4596,0.949908,243
+5,Wayanad,Kerala,11.5404,76.1576,0.948578,71
+6,The Nilgiris,Tamil Nadu,11.3179,76.6647,0.943403,128
+7,Rudra Prayag,Uttarakhand,30.3687,79.0208,0.942674,97
+8,Chamba,Himachal Pradesh,32.5708,76.1275,0.941341,88
+9,Chikkamagaluru,Karnataka,13.4808,75.3065,0.939315,26
+10,Nainital,Uttarakhand,29.3496,79.5088,0.937163,115
+11,Shivamogga,Karnataka,13.9786,74.8079,0.935806,67
+12,Wayanad,Kerala,11.772,75.8792,0.932831,52
+13,Uttara Kannada,Karnataka,14.4735,74.8018,0.929609,53
+14,Kangra,Himachal Pradesh,31.8333,76.1224,0.92856,24
+15,Pauri Garhwal,Uttarakhand,29.9304,78.7359,0.924907,124
+16,Palakkad,Kerala,11.0816,76.6048,0.923858,107
+17,Almora,Uttarakhand,29.62,79.1352,0.917895,74
+18,Doda,Jammu & Kashmir,33.1418,75.5697,0.917372,323
+19,Kangra,Himachal Pradesh,31.957,76.5223,0.909324,40
+20,Shimla,Himachal Pradesh,31.1614,77.725,0.905081,117
+21,Shimla,Himachal Pradesh,31.2415,77.0783,0.892454,99
+22,Champawat,Uttarakhand,29.4822,79.984,0.884047,141
+23,Reasi,Jammu & Kashmir,33.2976,74.8732,0.87169,121
+24,Uttara Kannada,Karnataka,14.8101,74.8185,0.86543,27
+25,Kannur,Kerala,12.1395,75.5336,0.859352,39
+26,Champawat,Uttarakhand,29.2349,80.0687,0.854557,84
+27,Udhampur,Jammu & Kashmir,32.8372,75.1983,0.848282,14
+28,Pithoragarh,Uttarakhand,29.8118,80.121,0.834127,8
+29,Chikkamagaluru,Karnataka,13.1416,75.5469,0.826624,54
+30,Kohima,Nagaland,25.6918,94.0976,0.795031,204

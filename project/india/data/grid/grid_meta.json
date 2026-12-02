@@ -1,0 +1,43 @@
+{
+  "x0": 2818350.0,
+  "y1": 5445000.0,
+  "width": 6358,
+  "height": 7262,
+  "cell": 450.0,
+  "crs": "EPSG:7755",
+  "features": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "plan_curvature",
+    "profile_curvature",
+    "tpi",
+    "roughness",
+    "relief",
+    "twi",
+    "spi",
+    "lc_tree",
+    "lc_crop",
+    "lc_built",
+    "lc_bare",
+    "dist_stream",
+    "dist_road",
+    "dist_lineament",
+    "dist_fault",
+    "rainfall",
+    "seismic_zone",
+    "eq_density",
+    "geology_age",
+    "lithology"
+  ],
+  "lithology": {
+    "0": "Unconsolidated sediment",
+    "1": "Laterite",
+    "2": "Volcanic",
+    "3": "Granitoid",
+    "4": "Gneiss and metamorphic",
+    "5": "Young Himalayan and Tertiary sediment",
+    "6": "Older sedimentary and other"
+  }
+}

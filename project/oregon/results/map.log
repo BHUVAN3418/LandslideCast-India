@@ -1,0 +1,53 @@
+{
+  "chunk": "-42_56",
+  "model": "LightGBM, out-of-fold by 25 km block",
+  "bounds_wgs84": [
+    -123.40614009229846,
+    45.46225490592701,
+    -122.60982949510037,
+    46.02057592570182
+  ],
+  "scored_cells": 2473299,
+  "scored_km2": 2225.9691,
+  "mapped_deposits_in_view": 4695,
+  "landslide_cell_base_rate": 0.16418516321722526,
+  "pixel_auc": 0.7298615152210819,
+  "classes": [
+    {
+      "class": "Very low",
+      "area_share": 0.3890779076852415,
+      "landslide_cell_rate": 0.033698220732282666,
+      "share_of_landslide_cells": 0.07985638262505572,
+      "frequency_ratio": 0.2052452247935352
+    },
+    {
+      "class": "Low",
+      "area_share": 0.12890232842854826,
+      "landslide_cell_rate": 0.1700866335857271,
+      "share_of_landslide_cells": 0.1335355928279965,
+      "frequency_ratio": 1.0359439930677163
+    },
+    {
+      "class": "Moderate",
+      "area_share": 0.13714759113232974,
+      "landslide_cell_rate": 0.23874212501510877,
+      "share_of_landslide_cells": 0.19942671253623062,
+      "frequency_ratio": 1.4541029185398493
+    },
+    {
+      "class": "High",
+      "area_share": 0.1999091092504384,
+      "landslide_cell_rate": 0.2746164814384095,
+      "share_of_landslide_cells": 0.33436843569847247,
+      "frequency_ratio": 1.6726022988756788
+    },
+    {
+      "class": "Very high",
+      "area_share": 0.14496306350344215,
+      "landslide_cell_rate": 0.2863358593394824,
+      "share_of_landslide_cells": 0.25281287631224464,
+      "frequency_ratio": 1.743981330156158
+    }
+  ],
+  "cells_without_fold_model": 0
+}

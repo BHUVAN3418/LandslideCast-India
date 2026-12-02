@@ -1,0 +1,31 @@
+rank,district,state,lat,lon,score,records,sx,sy
+1,Idukki,Kerala,10.0002,77.0337,0.9829,330,298.3,1040.0
+2,Darjeeling,West Bengal,26.8805,88.3019,0.9704,255,695.9,387.3
+3,Tehri Garhwal,Uttarakhand,30.5442,77.9836,0.9568,111,346.3,255.5
+4,Sirmaur,Himachal Pradesh,30.6068,77.4596,0.9499,243,329.0,252.8
+5,Wayanad,Kerala,11.5404,76.1576,0.9486,71,266.0,979.3
+6,The Nilgiris,Tamil Nadu,11.3179,76.6647,0.9434,128,285.2,988.4
+7,Rudra Prayag,Uttarakhand,30.3687,79.0208,0.9427,97,380.5,262.6
+8,Chamba,Himachal Pradesh,32.5708,76.1275,0.9413,88,287.0,176.6
+9,Chikkamagaluru,Karnataka,13.4808,75.3065,0.9393,26,236.0,903.4
+10,Nainital,Uttarakhand,29.3496,79.5088,0.9372,115,396.6,301.6
+11,Shivamogga,Karnataka,13.9786,74.8079,0.9358,67,217.9,883.5
+12,Wayanad,Kerala,11.772,75.8792,0.9328,52,255.7,970.0
+13,Uttara Kannada,Karnataka,14.4735,74.8018,0.9296,53,218.4,864.5
+14,Kangra,Himachal Pradesh,31.8333,76.1224,0.9286,24,286.0,204.9
+15,Pauri Garhwal,Uttarakhand,29.9304,78.7359,0.9249,124,370.9,279.3
+16,Palakkad,Kerala,11.0816,76.6048,0.9239,107,282.7,997.6
+17,Almora,Uttarakhand,29.62,79.1352,0.9179,74,384.2,291.2
+18,Doda,Jammu & Kashmir,33.1418,75.5697,0.9174,323,269.5,154.1
+19,Kangra,Himachal Pradesh,31.957,76.5223,0.9093,40,299.2,200.5
+20,Shimla,Himachal Pradesh,31.1614,77.725,0.9051,117,338.1,231.8
+21,Shimla,Himachal Pradesh,31.2415,77.0783,0.8925,99,316.8,228.3
+22,Champawat,Uttarakhand,29.4822,79.984,0.884,141,412.5,296.6
+23,Reasi,Jammu & Kashmir,33.2976,74.8732,0.8717,121,247.2,147.3
+24,Uttara Kannada,Karnataka,14.8101,74.8185,0.8654,27,219.5,851.6
+25,Kannur,Kerala,12.1395,75.5336,0.8594,39,242.9,955.4
+26,Champawat,Uttarakhand,29.2349,80.0687,0.8546,84,415.3,306.0
+27,Udhampur,Jammu & Kashmir,32.8372,75.1983,0.8483,14,257.1,165.4
+28,Pithoragarh,Uttarakhand,29.8118,80.121,0.8341,8,417.0,284.0
+29,Chikkamagaluru,Karnataka,13.1416,75.5469,0.8266,54,244.7,916.7
+30,Kohima,Nagaland,25.6918,94.0976,0.795,204,897.4,416.6

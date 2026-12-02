@@ -1,0 +1,48 @@
+{
+  "rows": 100703,
+  "chunks": 48,
+  "patch_shape": [
+    100703,
+    5,
+    33,
+    33
+  ],
+  "patch_channels": [
+    "relative_elevation",
+    "slope",
+    "tpi_150m",
+    "curvature",
+    "twi"
+  ],
+  "feature_columns": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "plan_curvature",
+    "profile_curvature",
+    "curvature",
+    "tpi_150m",
+    "tpi_450m",
+    "tpi_1530m",
+    "roughness_150m",
+    "relief_450m",
+    "relief_1530m",
+    "slope_mean_450m",
+    "twi",
+    "spi",
+    "log_flow_area",
+    "stream_distance",
+    "lc_tree_450m",
+    "lc_shrub_450m",
+    "lc_grass_450m",
+    "lc_crop_450m",
+    "lc_built_450m",
+    "lc_bare_450m",
+    "lc_water_450m",
+    "sample_id",
+    "landcover",
+    "dem_valid"
+  ],
+  "missing_dem_rows": 0
+}

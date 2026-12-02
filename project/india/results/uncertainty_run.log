@@ -1,0 +1,167 @@
+cells to score 15504139
+scored 1,000,000 of 15,504,139  103 s
+scored 2,000,000 of 15,504,139  228 s
+scored 3,000,000 of 15,504,139  322 s
+scored 4,000,000 of 15,504,139  414 s
+scored 5,000,000 of 15,504,139  522 s
+scored 6,000,000 of 15,504,139  612 s
+scored 7,000,000 of 15,504,139  717 s
+scored 8,000,000 of 15,504,139  832 s
+scored 9,000,000 of 15,504,139  920 s
+scored 10,000,000 of 15,504,139  1039 s
+scored 11,000,000 of 15,504,139  1127 s
+scored 12,000,000 of 15,504,139  1213 s
+scored 13,000,000 of 15,504,139  1286 s
+scored 14,000,000 of 15,504,139  1373 s
+scored 15,000,000 of 15,504,139  1465 s
+scored 15,504,139 of 15,504,139  1542 s
+{
+  "models": [
+    "logistic",
+    "random_forest",
+    "lightgbm",
+    "cascade_nn"
+  ],
+  "cells": 15504139,
+  "definition": "votes = number of the 4 base models that put a cell in their own top 15% of land; contested = 1 to 3 votes",
+  "model_thresholds_top15": {
+    "logistic": 0.12434636056423187,
+    "random_forest": 0.05636940896511078,
+    "lightgbm": 0.011613910086452961,
+    "cascade_nn": 0.033530138432979584
+  },
+  "votes_share_of_land": {
+    "0": 0.7826447505404847,
+    "1": 0.05803676037734182,
+    "2": 0.03106899389898401,
+    "3": 0.03317256121091278,
+    "4": 0.09507693397227669
+  },
+  "votes_share_of_ensemble_top15": {
+    "0": 0.0006148895284313308,
+    "1": 0.0332900330707368,
+    "2": 0.11849824197493916,
+    "3": 0.21375064982643346,
+    "4": 0.6338461855994593
+  },
+  "contested_share_land": 0.1222783154872386,
+  "contested_share_hilly": 0.20530256073244865,
+  "contested_share_flat": 0.10494239084222601,
+  "contested_share_of_ensemble_top15": 0.3655389248721094,
+  "contested_km2": 383903.55000000005,
+  "model_rank_spearman": {
+    "logistic|random_forest": 0.5816691449027541,
+    "logistic|lightgbm": 0.6929343090308988,
+    "logistic|cascade_nn": 0.8141837189091085,
+    "random_forest|lightgbm": 0.7841338746387909,
+    "random_forest|cascade_nn": 0.6784254461278688,
+    "lightgbm|cascade_nn": 0.7651128791395548
+  },
+  "oof": {
+    "by_votes": [
+      {
+        "votes": 0,
+        "samples": 27716,
+        "landslides": 46,
+        "landslide_share": 0.001659691153124549,
+        "hilly_landslide_share": 0.0023356958762886597
+      },
+      {
+        "votes": 1,
+        "samples": 3192,
+        "landslides": 41,
+        "landslide_share": 0.012844611528822054,
+        "hilly_landslide_share": 0.015744489428699954
+      },
+      {
+        "votes": 2,
+        "samples": 2498,
+        "landslides": 187,
+        "landslide_share": 0.07485988791032826,
+        "hilly_landslide_share": 0.06157894736842105
+      },
+      {
+        "votes": 3,
+        "samples": 3159,
+        "landslides": 615,
+        "landslide_share": 0.19468186134852802,
+        "hilly_landslide_share": 0.1624548736462094
+      },
+      {
+        "votes": 4,
+        "samples": 27400,
+        "landslides": 20440,
+        "landslide_share": 0.745985401459854,
+        "hilly_landslide_share": 0.7374615092588687
+      }
+    ],
+    "landslides_with_4_votes": 0.9583196586806695,
+    "landslides_contested": 0.0395236532420648,
+    "landslides_with_0_votes": 0.0021566880772656946,
+    "ensemble_auc_agreed": 0.9697790626838008,
+    "ensemble_auc_contested": 0.8323863863668086,
+    "contested_samples": 8849
+  },
+  "most_contested_districts": [
+    {
+      "district": "Nicobars",
+      "state": "Andaman & Nicobar",
+      "contested_share": 0.9303186566177443,
+      "ensemble_high_share": 0.05857463969324342
+    },
+    {
+      "district": "North And Middle Andaman",
+      "state": "Andaman & Nicobar",
+      "contested_share": 0.8808079504388229,
+      "ensemble_high_share": 0.7918172431595251
+    },
+    {
+      "district": "South Andamans",
+      "state": "Andaman & Nicobar",
+      "contested_share": 0.8648436134894286,
+      "ensemble_high_share": 0.5558273632710117
+    },
+    {
+      "district": "Dimapur",
+      "state": "Nagaland",
+      "contested_share": 0.7559241706161137,
+      "ensemble_high_share": 0.8649289099526066
+    },
+    {
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "contested_share": 0.7300908605024051,
+      "ensemble_high_share": 0.8257616247995724
+    },
+    {
+      "district": "Tamulpur",
+      "state": "Assam",
+      "contested_share": 0.7182685253118122,
+      "ensemble_high_share": 0.3815113719735877
+    },
+    {
+      "district": "Thoubal",
+      "state": "Manipur",
+      "contested_share": 0.7119289340101523,
+      "ensemble_high_share": 0.7519035532994924
+    },
+    {
+      "district": "Imphal West",
+      "state": "Manipur",
+      "contested_share": 0.7108119843682154,
+      "ensemble_high_share": 0.7099435518888406
+    },
+    {
+      "district": "Chirang",
+      "state": "Assam",
+      "contested_share": 0.7064902852418354,
+      "ensemble_high_share": 0.3282348077718065
+    },
+    {
+      "district": "South Salmara Mancachar",
+      "state": "Assam",
+      "contested_share": 0.7039059218815624,
+      "ensemble_high_share": 0.2830743385132297
+    }
+  ]
+}

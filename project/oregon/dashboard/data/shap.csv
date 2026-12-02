@@ -1,0 +1,26 @@
+feature,group,mean_abs_shap
+roughness_150m,Multi-scale relief,0.598936
+slope_mean_450m,Multi-scale relief,0.540622
+tpi_450m,Multi-scale relief,0.416573
+relief_450m,Multi-scale relief,0.376253
+tpi_1530m,Multi-scale relief,0.357339
+elevation,Basic terrain,0.345291
+relief_1530m,Multi-scale relief,0.160051
+slope,Basic terrain,0.116975
+lc_tree_450m,Land cover,0.115786
+lc_crop_450m,Land cover,0.075964
+aspect_cos,Basic terrain,0.072476
+spi,Hydrology,0.069396
+stream_distance,Hydrology,0.066028
+twi,Hydrology,0.063407
+plan_curvature,Curvature,0.05167
+profile_curvature,Curvature,0.049495
+log_flow_area,Hydrology,0.044786
+tpi_150m,Multi-scale relief,0.030539
+aspect_sin,Basic terrain,0.030014
+lc_grass_450m,Land cover,0.029599
+curvature,Curvature,0.024426
+lc_built_450m,Land cover,0.019776
+lc_bare_450m,Land cover,0.013378
+lc_water_450m,Land cover,0.012118
+lc_shrub_450m,Land cover,0.006817

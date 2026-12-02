@@ -1,0 +1,272 @@
+{
+  "selected_model": "stacked_ensemble",
+  "seconds": 755.1167895793915,
+  "leave_region_out": {
+    "Western Himalaya": {
+      "test_samples": 22894,
+      "test_landslide_cells": 9487,
+      "slope_baseline": {
+        "auc": 0.44796988705495316,
+        "pr_auc": 0.35646176937776597,
+        "brier": 0.27808135747909546,
+        "hilly_auc": 0.45639758889860726
+      },
+      "logistic": {
+        "auc": 0.9545150796146642,
+        "pr_auc": 0.9154559494123833,
+        "brier": 0.10165909677743912,
+        "hilly_auc": 0.9559201187449293
+      },
+      "random_forest": {
+        "auc": 0.9512290096321859,
+        "pr_auc": 0.9115253661060081,
+        "brier": 0.10099051443455952,
+        "hilly_auc": 0.9507457561204793
+      },
+      "lightgbm": {
+        "auc": 0.960702569447473,
+        "pr_auc": 0.9211947775562146,
+        "brier": 0.09217783735060406,
+        "hilly_auc": 0.9606408241350581
+      },
+      "cascade_nn": {
+        "auc": 0.9571959867447539,
+        "pr_auc": 0.9234958589379593,
+        "brier": 0.0853979226839387,
+        "hilly_auc": 0.9580548460558127
+      },
+      "stacked_ensemble": {
+        "auc": 0.9601544619765193,
+        "pr_auc": 0.9216019332902309,
+        "brier": 0.0799181947964439,
+        "hilly_auc": 0.9599769723395
+      }
+    },
+    "Eastern Himalaya and Northeast": {
+      "test_samples": 14847,
+      "test_landslide_cells": 7438,
+      "slope_baseline": {
+        "auc": 0.4793374271264671,
+        "pr_auc": 0.45053977202648077,
+        "brier": 0.3360295295715332,
+        "hilly_auc": 0.4218831496906452
+      },
+      "logistic": {
+        "auc": 0.8928758113456264,
+        "pr_auc": 0.867331625263301,
+        "brier": 0.16369763016700745,
+        "hilly_auc": 0.8938457003213431
+      },
+      "random_forest": {
+        "auc": 0.9088568436947122,
+        "pr_auc": 0.8750428005153619,
+        "brier": 0.12471358512153018,
+        "hilly_auc": 0.9068530863942554
+      },
+      "lightgbm": {
+        "auc": 0.9102227217168745,
+        "pr_auc": 0.8843263208421324,
+        "brier": 0.11666692857743576,
+        "hilly_auc": 0.9080500314825235
+      },
+      "cascade_nn": {
+        "auc": 0.9161661810336484,
+        "pr_auc": 0.8832457955960868,
+        "brier": 0.13078465258961006,
+        "hilly_auc": 0.9149634084075003
+      },
+      "stacked_ensemble": {
+        "auc": 0.9149938134368603,
+        "pr_auc": 0.8859930811085605,
+        "brier": 0.13273055925425337,
+        "hilly_auc": 0.9134646144409914
+      }
+    },
+    "Western Ghats and South": {
+      "test_samples": 10700,
+      "test_landslide_cells": 4370,
+      "slope_baseline": {
+        "auc": 0.7719969561240831,
+        "pr_auc": 0.5862829840563611,
+        "brier": 0.30331116914749146,
+        "hilly_auc": 0.5652209244162066
+      },
+      "logistic": {
+        "auc": 0.8571026964691763,
+        "pr_auc": 0.8069074771441844,
+        "brier": 0.30290740728378296,
+        "hilly_auc": 0.7899083832808262
+      },
+      "random_forest": {
+        "auc": 0.8801096988298068,
+        "pr_auc": 0.7804524003156809,
+        "brier": 0.3384096111328013,
+        "hilly_auc": 0.7732867936780953
+      },
+      "lightgbm": {
+        "auc": 0.8256543429457633,
+        "pr_auc": 0.7457554059007176,
+        "brier": 0.3988430060726764,
+        "hilly_auc": 0.7191786087246496
+      },
+      "cascade_nn": {
+        "auc": 0.8718827927019279,
+        "pr_auc": 0.8069849624647345,
+        "brier": 0.3030992178585521,
+        "hilly_auc": 0.7863257658859355
+      },
+      "stacked_ensemble": {
+        "auc": 0.9033841610000687,
+        "pr_auc": 0.8284823948829101,
+        "brier": 0.3728238233155855,
+        "hilly_auc": 0.8192605723412284
+      }
+    }
+  },
+  "recent_events": {
+    "positive_cells": 482,
+    "negative_cells": 964,
+    "slope_baseline": {
+      "auc": 0.486619978994852,
+      "pr_auc": 0.29231631577972406,
+      "brier": 0.28421467542648315,
+      "hilly_auc": 0.36309049153137063
+    },
+    "logistic": {
+      "auc": 0.8121954683975826,
+      "pr_auc": 0.6409770599356792,
+      "brier": 0.17638376355171204,
+      "hilly_auc": 0.819064782622564
+    },
+    "random_forest": {
+      "auc": 0.8793172466038809,
+      "pr_auc": 0.7137696666032962,
+      "brier": 0.13685878692054412,
+      "hilly_auc": 0.8657219865395043
+    },
+    "lightgbm": {
+      "auc": 0.8869186997469052,
+      "pr_auc": 0.7675740374781016,
+      "brier": 0.1383260198996234,
+      "hilly_auc": 0.8672769608624924
+    },
+    "cascade_nn": {
+      "auc": 0.8580409256038981,
+      "pr_auc": 0.701477186452926,
+      "brier": 0.15163882713429366,
+      "hilly_auc": 0.8553634652802145
+    },
+    "stacked_ensemble": {
+      "auc": 0.8822506499543741,
+      "pr_auc": 0.7391812682686422,
+      "brier": 0.13623084986389442,
+      "hilly_auc": 0.8682179196835826
+    }
+  },
+  "ablation": {
+    "all 24 variables": {
+      "cv_auc": 0.9691654552468847,
+      "hilly_auc": 0.9542004977131319,
+      "n_features": 24
+    },
+    "all 24, random CV (leaky)": {
+      "cv_auc": 0.9836718901033061,
+      "hilly_auc": 0.9764462500731064,
+      "n_features": 24
+    },
+    "slope only": {
+      "cv_auc": 0.7349379062371735,
+      "hilly_auc": 0.601022759263037,
+      "n_features": 1
+    },
+    "without road distance": {
+      "cv_auc": 0.9387534614515559,
+      "hilly_auc": 0.9038981023824666,
+      "n_features": 23
+    },
+    "without rainfall": {
+      "cv_auc": 0.9667772686052188,
+      "hilly_auc": 0.9516669675330227,
+      "n_features": 23
+    },
+    "without seismic": {
+      "cv_auc": 0.9674096970616028,
+      "hilly_auc": 0.9521353502771456,
+      "n_features": 21
+    },
+    "without geology": {
+      "cv_auc": 0.9687744973646935,
+      "hilly_auc": 0.9534823601665703,
+      "n_features": 21
+    },
+    "without land cover": {
+      "cv_auc": 0.9676235555433678,
+      "hilly_auc": 0.95167605874483,
+      "n_features": 20
+    },
+    "without hydrology": {
+      "cv_auc": 0.968447501557242,
+      "hilly_auc": 0.9529712739352856,
+      "n_features": 21
+    },
+    "without terrain": {
+      "cv_auc": 0.9663534351064997,
+      "hilly_auc": 0.9519125022208383,
+      "n_features": 15
+    }
+  },
+  "permutation_test": {
+    "runs": 10,
+    "cv_auc_mean": 0.4999213516051902,
+    "cv_auc_min": 0.4961497116746961,
+    "cv_auc_max": 0.504941299102569
+  },
+  "conformal": {
+    "target": 0.9,
+    "coverage": 0.90030485421715,
+    "coverage_landslide": 0.8643161892259366,
+    "single_label_share": 0.9642773391698585
+  },
+  "shap_mean_abs": {
+    "dist_road": 1.6959743724273575,
+    "rainfall": 0.9327767091441171,
+    "roughness": 0.5596656347562298,
+    "slope": 0.4922270674901055,
+    "dist_fault": 0.4590136288159111,
+    "relief": 0.4441455280117145,
+    "seismic_zone": 0.35944344731350264,
+    "elevation": 0.33621393654536796,
+    "eq_density": 0.33105698354939656,
+    "dist_stream": 0.24025452632625133,
+    "dist_lineament": 0.16996448428711827,
+    "lc_tree": 0.10755095955235457,
+    "geology_age": 0.09420656142637669,
+    "twi": 0.09009214857588169,
+    "tpi": 0.08427281007920849,
+    "spi": 0.07535559033395202,
+    "aspect_sin": 0.06589984849301599,
+    "aspect_cos": 0.06353450488655481,
+    "lc_built": 0.056575045450420205,
+    "lithology": 0.04959639621187947,
+    "lc_bare": 0.04683163885351694,
+    "plan_curvature": 0.046164920895476205,
+    "profile_curvature": 0.040527443659049055,
+    "lc_crop": 0.03106083558265792
+  },
+  "stack_coefficients": {
+    "logistic": 0.033788559169706654,
+    "random_forest": 0.43389001644114594,
+    "lightgbm": 0.38391997682519285,
+    "cascade_nn": 0.13339615168149402
+  },
+  "cascade_architecture": {
+    "inputs": 30,
+    "hidden": [
+      12,
+      6
+    ],
+    "parameters": 679,
+    "seeds": 3,
+    "training": "Levenberg-Marquardt, MSE, 6 validation failures"
+  }
+}

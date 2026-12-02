@@ -1,0 +1,1234 @@
+<meta name="dash-one-writer">
+<style>
+.lc{--paper:#f3f4f0;--paper-2:#e7e9e3;--ink:#1b222b;--ink-2:#56606b;--rule:rgba(27,34,43,.6);--hair:rgba(27,34,43,.15);--grid:rgba(110,160,210,.16);--grid-2:rgba(70,130,190,.55);--hi:rgba(242,207,58,.8);--hi-soft:rgba(242,207,58,.3);--hi-line:rgba(236,194,24,.92);--red:#c7352b;--bar:#8a3712;--bar-2:rgba(27,34,43,.14);--state-op:.85;
+--r1:#e4dfd5;--r2:#e3c2a2;--r3:#cf9061;--r4:#aa582b;--r5:#74280e;--v0:#e6e8e2;--v1:#ecbdb3;--v2:#e0907f;--v3:#c7352b;--v4:#1b222b;
+--face:Bahnschrift,"DIN Alternate","D-DIN",Barlow,"Segoe UI",system-ui,sans-serif;--face-c:"Bahnschrift Condensed",Bahnschrift,"DIN Condensed","Barlow Condensed","Arial Narrow",sans-serif;--fs:15px;--u:24px;
+color-scheme:light;position:relative;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--u) var(--u);border:2px solid var(--ink);padding:30px 32px 40px;font:400 var(--fs)/1.45 var(--face);font-variant-numeric:tabular-nums;caret-color:var(--red);accent-color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-lc-theme="light"]) .lc{--paper:#14181d;--paper-2:#1e242b;--ink:#e7e8e2;--ink-2:#a3aab2;--rule:rgba(231,232,226,.5);--hair:rgba(231,232,226,.14);--grid:rgba(110,160,210,.1);--grid-2:rgba(120,170,220,.5);--hi:rgba(242,207,58,.42);--hi-soft:rgba(242,207,58,.2);--hi-line:rgba(242,207,58,.85);--red:#f07164;--bar:#de8a55;--bar-2:rgba(231,232,226,.16);--state-op:.6;--r1:#262420;--r2:#4a3527;--r3:#7c4a2b;--r4:#b5683a;--r5:#f0a061;--v0:#20252b;--v1:#53302c;--v2:#86413a;--v3:#d0564b;--v4:#e7e8e2;color-scheme:dark}}
+:root[data-lc-theme="dark"] .lc{--paper:#14181d;--paper-2:#1e242b;--ink:#e7e8e2;--ink-2:#a3aab2;--rule:rgba(231,232,226,.5);--hair:rgba(231,232,226,.14);--grid:rgba(110,160,210,.1);--grid-2:rgba(120,170,220,.5);--hi:rgba(242,207,58,.42);--hi-soft:rgba(242,207,58,.2);--hi-line:rgba(242,207,58,.85);--red:#f07164;--bar:#de8a55;--bar-2:rgba(231,232,226,.16);--state-op:.6;--r1:#262420;--r2:#4a3527;--r3:#7c4a2b;--r4:#b5683a;--r5:#f0a061;--v0:#20252b;--v1:#53302c;--v2:#86413a;--v3:#d0564b;--v4:#e7e8e2;color-scheme:dark}
+.lc::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);pointer-events:none}
+.lc *,.lc *::before,.lc *::after{box-sizing:border-box}
+.lc ::selection{background:var(--hi);color:var(--ink)}
+.lc h1{font:600 condensed 34px/1.06 var(--face-c);letter-spacing:-.005em;margin:0;text-wrap:balance;max-width:44ch}
+.lc h2{font:600 condensed 24px/1.12 var(--face-c);margin:0 0 8px;text-wrap:balance}
+.lc h3{font:600 var(--fs)/1.3 var(--face);text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.lc p{margin:0;max-width:72ch}
+.lc p+p{margin-top:8px}
+.lc .muted{color:var(--ink-2)}
+.lc .lead{margin-bottom:14px;color:var(--ink-2)}
+.lc mark,.lc .hold{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 90%,transparent 90%);color:inherit;padding:0 .14em}
+.lc .flag{position:relative;display:inline-block;padding:0 .2em}
+.lc .flag::after{content:"";position:absolute;inset:-5px -8px;border:1.6px solid var(--red);border-radius:50%;transform:rotate(-3deg);pointer-events:none}
+.lc .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lc :focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--hi-soft)}
+.lc .tb{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1.5px solid var(--ink);background:var(--paper)}
+.lc .tb-title{padding:16px 20px 15px;display:grid;gap:9px;align-content:center}
+.lc .tb-sub{color:var(--ink-2);max-width:82ch}
+.lc .tb-fields{display:grid;grid-template-columns:repeat(4,auto);margin:0;border-left:1.5px solid var(--ink);overflow:hidden;align-content:stretch}
+.lc .tb-fields>div{padding:7px 12px 8px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 -1px -1px 0;min-width:118px}
+.lc .tb-fields dt{color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+.lc .tb-fields dd{margin:3px 0 0;font-weight:600;white-space:nowrap}
+.lc .seg{display:inline-flex;border:1px solid var(--ink)}
+.lc .seg button{font:600 13px/1 var(--face);letter-spacing:.04em;background:none;border:0;padding:4px 8px;color:var(--ink-2);cursor:pointer}
+.lc .seg button+button{border-left:1px solid var(--ink)}
+.lc .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lc .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin:14px 0 20px;border-bottom:1px solid var(--rule)}
+.lc .tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding:0 6px}
+.lc [role="tab"]{font:600 var(--fs)/1 var(--face);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);background:none;border:0;padding:15px 2px 13px;cursor:pointer;position:relative;isolation:isolate;white-space:nowrap}
+.lc [role="tab"]:hover{color:var(--ink)}
+.lc [role="tab"][aria-selected="true"]{color:var(--ink)}
+.lc [role="tab"][aria-selected="true"]::before{content:"";position:absolute;left:-5px;right:-5px;top:11px;bottom:9px;background:var(--hi);z-index:-1}
+.lc [role="tab"][aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+.lc .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 0 8px}
+.lc .tools[hidden]{display:none}
+.lc .tools select{width:15.5em}
+.lc select,.lc input[type="search"]{font:inherit;color:var(--ink);background-color:var(--paper);border:1px solid var(--ink);border-radius:0;padding:8px 10px;min-height:40px;max-width:100%}
+.lc select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.lc input[type="search"]::placeholder{color:var(--ink-2)}
+.lc .btn{font:600 var(--fs)/1 var(--face);text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:11px 16px;min-height:40px;cursor:pointer;border-radius:0}
+.lc .btn:hover{background:var(--paper-2)}
+.lc .btn.ink{background:var(--ink);color:var(--paper)}
+.lc .btn.ink:hover{background:var(--ink-2)}
+.lc .btn[disabled]{opacity:.6;cursor:progress}
+.lc .btn.small{padding:8px 12px;min-height:34px}
+.lc .sheet[hidden]{display:none}
+.lc .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--u) * 1.5) var(--u);align-items:start}
+.lc .row+.row{margin-top:calc(var(--u) * 2.25)}
+.lc .s4{grid-column:span 4}.lc .s5{grid-column:span 5}.lc .s6{grid-column:span 6}.lc .s7{grid-column:span 7}.lc .s8{grid-column:span 8}.lc .s12{grid-column:1/-1}
+.lc .mapsheet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--u) calc(var(--u) * 1.5);align-items:start}
+.lc .frame-wrap{margin:0;min-width:0}
+.lc .frame{--fp:26px;position:relative;box-sizing:content-box;height:clamp(360px,calc(100svh - 400px),900px);aspect-ratio:1000/1142.183;padding:var(--fp);border:2px solid var(--ink);background:var(--paper);touch-action:none;user-select:none}
+.lc .frame svg{display:block;width:100%;height:100%;outline:1px solid var(--ink);cursor:grab;overflow:hidden}
+.lc .frame svg:active{cursor:grabbing}
+.lc figcaption{margin-top:8px;color:var(--ink-2);max-width:62ch}
+.lc .zlab{position:absolute;inset:0;pointer-events:none;font:600 12px/1 var(--face);letter-spacing:.06em;color:var(--ink-2)}
+.lc .zlab span{position:absolute;transform:translate(-50%,-50%)}
+.lc .zt span{top:calc(var(--fp) / 2 + 1px)}.lc .zb span{top:calc(100% - var(--fp) / 2 - 1px)}
+.lc .zl span{left:calc(var(--fp) / 2 + 1px)}.lc .zr span{left:calc(100% - var(--fp) / 2 - 1px)}
+.lc .zbtn{position:absolute;right:calc(var(--fp) + 10px);top:calc(var(--fp) + 10px);display:grid;border:1px solid var(--ink);background:var(--paper)}
+.lc .zbtn button{font:600 18px/1 var(--face);width:34px;height:34px;border:0;background:none;color:var(--ink);cursor:pointer}
+.lc .zbtn button+button{border-top:1px solid var(--ink)}
+.lc .zbtn button:hover{background:var(--paper-2)}
+.lc .field{fill:var(--paper)}
+.lc .d{stroke:var(--ink);stroke-opacity:.28;stroke-width:.5;vector-effect:non-scaling-stroke;fill:transparent;cursor:pointer}
+.lc .d.k1{fill:var(--r1)}.lc .d.k2{fill:var(--r2)}.lc .d.k3{fill:var(--r3)}.lc .d.k4{fill:var(--r4)}.lc .d.k5{fill:var(--r5)}
+.lc .d.dim{fill-opacity:.22;stroke-opacity:.1}
+.lc .d:hover{stroke-opacity:1;stroke-width:1.5}
+.lc .scanning .d{transition:fill .18s ease-out}
+.lc .zones line{stroke:var(--grid-2);stroke-width:.8;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.lc .states path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-opacity:var(--state-op);vector-effect:non-scaling-stroke;pointer-events:none}
+.lc .state-hi{fill:none;stroke:var(--hi-line);stroke-width:7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.85}
+.lc .zone-hi{fill:var(--hi-soft);stroke:var(--hi-line);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.lc .sel-hi{fill:none;stroke:var(--hi-line);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.lc .sel-ink{fill:none;stroke:var(--ink);stroke-width:1.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.lc .pin{cursor:pointer}.lc .pin .o{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke}.lc .pin .i{fill:var(--ink)}
+.lc .ras{pointer-events:none}
+.lc .tip{position:absolute;z-index:5;max-width:290px;padding:8px 10px;background:var(--paper);border:1px solid var(--ink);pointer-events:none;line-height:1.35}
+.lc .tip b{display:block;margin-bottom:2px}
+.lc .answer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:0 calc(var(--u) * 1.5);align-items:start;min-width:0}
+.lc .answer section{margin-bottom:calc(var(--u) * 1.1)}
+.lc .key{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lc .key li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center}
+.lc .key-t{margin-bottom:7px;font-weight:600}
+.lc .sw{display:inline-block;width:26px;height:14px;border:1px solid var(--hair);vertical-align:-2px}
+.lc .sw.k1{background:var(--r1)}.lc .sw.k2{background:var(--r2)}.lc .sw.k3{background:var(--r3)}.lc .sw.k4{background:var(--r4)}.lc .sw.k5{background:var(--r5)}
+.lc .sw.v0{background:var(--v0)}.lc .sw.v1{background:var(--v1)}.lc .sw.v2{background:var(--v2)}.lc .sw.v3{background:var(--v3)}.lc .sw.v4{background:var(--v4)}
+.lc .sw.bar{background:var(--bar)}.lc .sw.bar2{background:var(--bar-2);border-color:var(--ink)}.lc .sw.tk3{width:3px;height:16px;background:var(--ink);border:0}
+.lc .n{color:var(--ink-2);text-align:right}
+.lc .record{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--hair)}
+.lc .record>div{padding:7px 0 8px;border-bottom:1px solid var(--hair)}
+.lc .record>div:nth-child(odd){padding-right:12px}
+.lc .record dt{color:var(--ink-2)}
+.lc .record dd{margin:0;font:600 condensed 26px/1.1 var(--face-c)}
+.lc .status{margin-top:10px;color:var(--ink-2);min-height:4.4em}
+.lc .bars{list-style:none;margin:0;padding:0;display:grid;gap:1px;position:relative}
+.lc .barrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2ch minmax(6em,38%) minmax(0,1fr) 4.4ch;gap:10px;align-items:center;width:100%;padding:3px 4px;cursor:pointer}
+.lc .barrow:hover{background:var(--paper-2)}
+.lc .barrow[aria-pressed="true"]{background:var(--hi-soft)}
+.lc .barrow:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.lc .rk{color:var(--ink-2);text-align:right}
+.lc .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .track{position:relative;height:12px}
+.lc .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.lc .fill.b2{background:var(--bar-2);outline:1px solid var(--ink);outline-offset:-1px}
+.lc .fill.ink{background:var(--ink)}
+.lc .tickm{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink)}
+.lc .refl{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1px dashed var(--ink-2)}
+.lc .v{text-align:right}
+.lc .hb{display:grid;gap:2px;position:relative}
+.lc .hbr{display:grid;grid-template-columns:minmax(8em,36%) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:4px 0}
+.lc .hbr .track{height:auto;display:grid;gap:3px}
+.lc .hbr .lane{position:relative;height:11px}
+.lc .legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;color:var(--ink-2)}
+.lc .legend span{display:inline-flex;align-items:center;gap:7px}
+.lc .tw{overflow-x:auto;scrollbar-color:var(--ink-2) transparent;position:relative}
+.lc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.lc th,.lc td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--hair);white-space:nowrap}
+.lc th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);border-bottom:1px solid var(--rule);vertical-align:bottom}
+.lc td.n,.lc th.n{text-align:right}
+.lc td.wrap{white-space:normal;min-width:16em}
+.lc tbody tr{cursor:pointer}
+.lc tbody tr:hover{background:var(--paper-2)}
+.lc tbody tr.on{background:var(--hi-soft)}
+.lc table.static tbody tr{cursor:default}
+.lc table.static tbody tr:hover{background:none}
+.lc .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.lc .tbar input[type="search"]{min-width:14em}
+.lc .count{color:var(--ink-2);margin-top:10px}
+.lc .ladder{position:relative}
+.lc .lad{display:grid;grid-template-columns:minmax(13em,36%) minmax(0,1fr) 5.6em;gap:16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair)}
+.lc .lad.axis{border-bottom:1px solid var(--rule);padding:0 0 6px}
+.lc .lad .nm2 span{display:block}
+.lc .lad .nm2 small{display:block;font-size:inherit;color:var(--ink-2)}
+.lc .plot{position:relative;height:22px}
+.lc .lad.axis .plot{height:16px}
+.lc .gl{position:absolute;top:-8px;bottom:-8px;width:0;border-left:1px solid var(--hair)}
+.lc .tk{position:absolute;top:0;transform:translateX(-50%);color:var(--ink-2);font-size:13px}
+.lc .ref{position:absolute;top:-8px;bottom:-8px;width:0}
+.lc .ref.rnd{border-left:1.5px dashed var(--ink-2)}
+.lc .ref.thr{border-left:1.5px dotted var(--red)}
+.lc .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink)}
+.lc .dot.ctl{background:var(--paper);border:2px solid var(--ink)}
+.lc .dot.nn{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:0;background:var(--paper);border:1.6px solid var(--ink);transform:rotate(45deg)}
+.lc .legend .dot{position:static;margin:0;display:inline-block}
+.lc .val{text-align:right;font-weight:600}
+.lc .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0 18px;margin:14px 0 0;border-top:1px solid var(--hair)}
+.lc .figs>div{padding:8px 0;border-bottom:1px solid var(--hair)}
+.lc .figs dt{color:var(--ink-2)}
+.lc .figs dd{margin:2px 0 0;font:600 condensed 26px/1.1 var(--face-c)}
+.lc .facts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;margin:0}
+.lc .facts dt,.lc .facts dd{padding:5px 0;border-bottom:1px solid var(--hair);margin:0}
+.lc .facts dt{color:var(--ink-2)}
+.lc .facts dd{text-align:right}
+.lc .dname{font:600 condensed 30px/1.05 var(--face-c)}
+.lc .dsub{color:var(--ink-2);margin:3px 0 10px}
+.lc .dims{display:block;width:100%;max-width:560px;height:auto;overflow:visible}
+.lc .dims .ax,.lc .dims .ext{stroke:var(--ink);stroke-width:1}
+.lc .dims .ext{stroke-opacity:.5}
+.lc .dims .dim{stroke:var(--ink);stroke-width:1.2}
+.lc .dims .ah{fill:var(--ink)}
+.lc .dims .pt{fill:var(--ink)}
+.lc .dims text{fill:var(--ink);font-family:var(--face)}
+.lc .dims .tl{font-size:13px;fill:var(--ink-2)}
+.lc .dims .dv{font-size:15px}
+.lc .dims .dl{font-size:16px;font-weight:600}
+.lc .dims .dn{font-size:14px;fill:var(--ink-2)}
+.lc .dims .ring{fill:none;stroke:var(--red);stroke-width:1.6}
+.lc .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 30px;counter-reset:st}
+.lc .flow li{position:relative;border:1px solid var(--ink);background:var(--paper);padding:10px 12px 12px}
+.lc .flow b{display:block;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.lc .flow b::before{counter-increment:st;content:counter(st) "  ";color:var(--ink-2)}
+.lc .flow li+li::before{content:"";position:absolute;left:-30px;top:50%;width:23px;border-top:1.5px solid var(--ink)}
+.lc .flow li+li::after{content:"";position:absolute;left:-9px;top:calc(50% - 5px);border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.lc .diagram{display:block;width:100%;height:auto;overflow:visible}
+.lc .diagram .box{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.lc .diagram .route{fill:none;stroke:var(--ink);stroke-width:1.4}
+.lc .diagram .ah{fill:var(--ink)}
+.lc .diagram text{fill:var(--ink);font-family:var(--face);font-size:14px}
+.lc .diagram .t2{fill:var(--ink-2);font-size:13px}
+.lc .diagram .tb{font-weight:600}
+.lc .list{margin:0;padding-left:20px;display:grid;gap:7px;max-width:76ch}
+.lc .cl{list-style:none;padding:0;margin:0}
+.lc .cl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--hair)}
+@media (max-width:1440px){.lc h1{font-size:29px}.lc .tools select{width:12.5em}.lc .tabs{gap:18px}.lc .tools{gap:8px}}
+@media (max-width:1180px){.lc .tb{grid-template-columns:1fr}.lc .tb-fields{border-left:0;border-top:1.5px solid var(--ink);grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1000px){.lc .mapsheet{grid-template-columns:1fr}.lc .frame{height:auto;width:calc(100% - 2 * var(--fp))}.lc .row>*{grid-column:1/-1}.lc .flow{grid-template-columns:1fr;gap:26px 0}.lc .flow li+li::before{left:50%;top:-26px;width:0;height:19px;border-top:0;border-left:1.5px solid var(--ink)}.lc .flow li+li::after{left:calc(50% - 5px);top:-8px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0}}
+@media (max-width:640px){.lc{padding:18px 14px 28px;--u:20px}.lc::before{inset:4px}.lc h1{font-size:27px}.lc .tb-title{padding:12px 12px}.lc .tb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lc .tb-fields>div{min-width:0}.lc .tb-fields dd{white-space:normal}.lc .seg button{padding:4px 5px}.lc .frame{--fp:20px}.lc .lad{grid-template-columns:minmax(0,1fr) 5em;gap:4px 12px}.lc .lad .plot{grid-column:1/-1;grid-row:2}.lc .lad.axis{display:none}.lc .hbr{grid-template-columns:minmax(0,1fr) 6.5em}.lc .hbr .track{grid-column:1/-1;grid-row:2}.lc .barrow{grid-template-columns:2.2ch minmax(0,1fr) 4.4ch}.lc .barrow .track{grid-column:2/-1;grid-row:2}}
+@media print{.lc{background-image:none}.lc .bar,.lc .zbtn{display:none}.lc .sheet[hidden]{display:block}}
+</style>
+
+<div class="lc" id="lc">
+  <header class="tb">
+    <div class="tb-title">
+      <h1><mark data-draw="fact" data-source="in_facts" data-field="top_state" data-row="0">Meghalaya</mark> is the most prone state. <mark data-draw="fact" data-source="in_facts" data-field="top_district" data-row="0">Kalimpong</mark> is the most prone district.</h1>
+      <p class="tb-sub">The model gives a relative landslide susceptibility score to every 450 m cell of India. It learned from <span data-draw="fact" data-source="in_facts" data-field="records" data-row="0" data-fmt="int">30,810</span> GSI landslide records and <span data-draw="fact" data-source="in_facts" data-field="variables" data-row="0" data-fmt="int">24</span> variables. The score ranks places. It is not the probability of a landslide in a given year.</p>
+    </div>
+    <dl class="tb-fields">
+      <div><dt>Drawing</dt><dd>LandslideCast India</dd></div>
+      <div><dt>Scale</dt><dd>450 m cell, EPSG:7755</dd></div>
+      <div><dt>Cells</dt><dd data-draw="fact" data-source="in_facts" data-field="scored_cells" data-row="0" data-fmt="int">15,504,139</dd></div>
+      <div><dt>Records</dt><dd><span data-draw="fact" data-source="in_facts" data-field="records" data-row="0" data-fmt="int">30,810</span> GSI</dd></div>
+      <div><dt>Model</dt><dd>Cascade NN in a stack of 4</dd></div>
+      <div><dt>Checked</dt><dd data-draw="checks" data-source="in_facts in_tests">—</dd></div>
+      <div><dt>Sheet</dt><dd id="lc-sheetno">1 of 5, Map</dd></div>
+      <div><dt>Theme</dt><dd><span class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></span></dd></div>
+    </dl>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Sheets">
+      <button type="button" role="tab" id="t-map" aria-controls="p-map" aria-selected="true" tabindex="0">Map</button>
+      <button type="button" role="tab" id="t-rankings" aria-controls="p-rankings" aria-selected="false" tabindex="-1">Rankings</button>
+      <button type="button" role="tab" id="t-evidence" aria-controls="p-evidence" aria-selected="false" tabindex="-1">Evidence</button>
+      <button type="button" role="tab" id="t-method" aria-controls="p-method" aria-selected="false" tabindex="-1">Method</button>
+      <button type="button" role="tab" id="t-limits" aria-controls="p-limits" aria-selected="false" tabindex="-1">Limits</button>
+    </div>
+    <div class="tools" id="lc-tools">
+      <label><span class="vh">Map layer</span>
+        <select id="lc-layer">
+          <option value="score">District mean score</option>
+          <option value="high">Land in the high classes</option>
+          <option value="score_no_road">Mean score without road distance</option>
+          <option value="classes">450 m susceptibility classes</option>
+          <option value="votes">450 m model agreement</option>
+        </select>
+      </label>
+      <label><span class="vh">State</span><select data-draw="state-pick" data-source="in_states"></select></label>
+      <button type="button" class="btn ink" id="lc-scan">Run India scan</button>
+      <button type="button" class="btn" id="lc-reset">Reset view</button>
+    </div>
+  </div>
+
+  <section class="sheet" id="p-map" role="tabpanel" aria-labelledby="t-map">
+    <div class="mapsheet">
+      <figure class="frame-wrap">
+        <div class="frame" id="lc-frame" data-draw="map" data-source="in_districts in_shapes in_hotspots"></div>
+        <figcaption>Drag to move the map. Hold Ctrl and scroll, or pinch, to zoom. Zones run 1 to 6 from west to east and A to G from north to south. District lines are from LGD. They are not the official Survey of India map.</figcaption>
+      </figure>
+      <div class="answer">
+        <div>
+          <section aria-labelledby="h-key"><h3 id="h-key">Key</h3><div data-draw="key" data-source="in_districts in_classes in_agreement"></div></section>
+          <section aria-labelledby="h-rec">
+            <h3 id="h-rec">Scan record</h3>
+            <dl class="record">
+              <div><dt>Zone</dt><dd id="lc-r-zone">—</dd></div>
+              <div><dt>Districts checked</dt><dd id="lc-r-n">—</dd></div>
+              <div><dt>Half or more high</dt><dd id="lc-r-high">—</dd></div>
+              <div><dt>Hotspots found</dt><dd id="lc-r-hot">—</dd></div>
+            </dl>
+            <p class="status" id="lc-status">Press Run India scan. The scan reads the result of each district, zone by zone, from A1 to G6.</p>
+            <p class="vh" id="lc-live" aria-live="polite"></p>
+          </section>
+          <section aria-labelledby="h-top"><h3 id="h-top">Most prone states</h3><div data-draw="states-top" data-source="in_states"></div></section>
+        </div>
+        <div>
+          <section aria-labelledby="h-card"><h3 id="h-card">District</h3><div data-draw="detail" data-source="in_districts"></div></section>
+          <section aria-labelledby="h-gap">
+            <h3 id="h-gap">Two gaps to know</h3>
+            <div data-draw="gaps" data-source="in_facts"></div>
+            <p class="muted" style="margin-top:10px">Spatial folds score <span data-draw="fact" data-source="in_facts" data-field="hilly_auc" data-row="0" data-fmt="auc">0.955</span> in hilly terrain. At <span data-draw="fact" data-source="in_facts" data-field="nasa_cells" data-row="0" data-fmt="int">255</span> NASA landslide places that the GSI inventory does not cover, the score falls to <span data-draw="fact" data-source="in_facts" data-field="nasa_hilly_auc" data-row="0" data-fmt="auc">0.763</span>. Use the lower number for places with no survey.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="p-rankings" role="tabpanel" aria-labelledby="t-rankings" hidden>
+    <div class="row">
+      <section class="s5" aria-labelledby="h-states">
+        <h2 id="h-states">States and union territories</h2>
+        <p class="lead">The bar shows the mean score of all land in the state. The tick shows the score without road distance. Click a state to filter the map and the district table.</p>
+        <p class="legend"><span><i class="sw bar"></i>All 24 variables</span><span><i class="sw tk3"></i>Without road distance</span></p>
+        <div data-draw="states-all" data-source="in_states"></div>
+      </section>
+      <section class="s7" aria-labelledby="h-dist">
+        <h2 id="h-dist">Districts</h2>
+        <p class="lead">"Stable" means that the rank moves by 25 places or less when the model drops road distance. Click a row to open the district on the map.</p>
+        <div class="tbar">
+          <label><span class="vh">State</span><select data-draw="state-pick" data-source="in_states"></select></label>
+          <label><span class="vh">Find a district</span><input type="search" id="lc-q" placeholder="Find a district" autocomplete="off"></label>
+          <button type="button" class="btn small" id="lc-more">Show all</button>
+        </div>
+        <div class="tw">
+          <table data-source="in_districts" data-row-key="id" aria-label="District ranking">
+            <thead><tr><th class="n" data-field="rank">Rank</th><th data-field="district">District</th><th data-field="state">State</th><th data-field="zone">Zone</th><th class="n" data-field="score">Score</th><th class="n" data-field="high">High classes</th><th class="n" data-field="records">GSI records</th><th class="n" data-field="rank_no_road">Rank without road</th><th data-field="stable">Stable</th><th class="n" data-field="contested">Models disagree</th></tr></thead>
+            <tbody data-draw="district-rows" data-source="in_districts"></tbody>
+          </table>
+        </div>
+        <p class="count" id="lc-dcount"></p>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-hot">
+        <h2 id="h-hot">Hotspot places</h2>
+        <p class="lead">A hotspot is the highest point of the 10 km mean score, with 25 km or more to the next hotspot. Click a row to find the place on the map.</p>
+        <div class="tw">
+          <table data-source="in_hotspots" data-row-key="rank" aria-label="Hotspots">
+            <thead><tr><th class="n" data-field="rank">Rank</th><th data-field="district">District</th><th data-field="state">State</th><th data-field="zone">Zone</th><th class="n" data-field="lat">Latitude</th><th class="n" data-field="lon">Longitude</th><th class="n" data-field="score">10 km score</th><th class="n" data-field="records">GSI records in 10 km</th></tr></thead>
+            <tbody data-draw="hotspot-rows" data-source="in_hotspots"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="s5" aria-labelledby="h-cls">
+        <h2 id="h-cls">Area and landslides in each class</h2>
+        <p class="lead">The 5 classes are fixed shares of the land of India. The landslide shares use out-of-fold scores, so no model scored a cell that it saw in training.</p>
+        <p class="legend"><span><i class="sw bar2"></i>Share of land</span><span><i class="sw bar"></i>Share of GSI landslide cells</span></p>
+        <div data-draw="classes-chart" data-source="in_classes"></div>
+        <p style="margin-top:12px">The very high class is <span data-draw="fact" data-source="in_classes" data-field="area_share" data-where="class=Very high" data-fmt="pct0">5%</span> of the land and holds <mark data-draw="fact" data-source="in_facts" data-field="top5_capture" data-row="0" data-fmt="pct1">89.0%</mark> of the landslide cells.</p>
+        <p style="margin-top:12px"><button type="button" class="btn small" data-go="map" data-layer="classes">Show the classes on the map</button></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="sheet" id="p-evidence" role="tabpanel" aria-labelledby="t-evidence" hidden>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-ladder">
+        <h2 id="h-ladder">Validation ladder</h2>
+        <p class="lead">Each row is a test on data that the model did not see in training. The harder tests are lower. A yellow mark shows a result that holds. A red circle marks a result below 0.85 AUC. An AUC of 0.5 is a random guess.</p>
+        <p class="legend"><span><i class="dot"></i>Stacked ensemble (the map)</span><span><i class="dot nn"></i>Cascade network alone</span><span><i class="dot ctl"></i>Control test</span></p>
+        <div class="ladder" data-draw="ladder" data-source="in_facts in_tests"></div>
+      </section>
+      <section class="s5" aria-labelledby="h-models">
+        <h2 id="h-models">Model comparison</h2>
+        <p class="lead">Mean of 5 spatial folds. The stacked ensemble makes the map.</p>
+        <div class="tw">
+          <table data-source="in_leaderboard" data-row-key="label" aria-label="Model comparison" class="static">
+            <thead><tr><th data-field="label">Model</th><th class="n" data-field="cv_auc">AUC</th><th class="n" data-field="hilly_auc">Hilly AUC</th><th class="n" data-field="pr_auc">PR-AUC</th><th class="n" data-field="brier">Brier</th></tr></thead>
+            <tbody data-draw="model-rows" data-source="in_leaderboard"></tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px">The slope baseline scores <span class="flag" data-draw="fact" data-source="in_facts" data-field="slope_hilly_auc" data-row="0" data-fmt="auc">0.499</span> in hilly terrain, which is a random guess. So the 24 variables add real information beyond slope.</p>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s6" aria-labelledby="h-road">
+        <h2 id="h-road">Survey bias: road distance</h2>
+        <p class="lead">GSI teams map many landslides along roads. So a model can learn "near a road" as well as "unstable slope". The map keeps road distance, because the brief asks for it. Every ranking also shows the result without it.</p>
+        <div data-draw="road-dims" data-source="in_facts"></div>
+        <dl class="figs">
+          <div><dt>Top 25 districts kept</dt><dd><span data-draw="fact" data-source="in_facts" data-field="top25_overlap" data-row="0" data-fmt="int">17</span> of 25</dd></div>
+          <div><dt>Top 50 districts kept</dt><dd><span data-draw="fact" data-source="in_facts" data-field="top50_overlap" data-row="0" data-fmt="int">34</span> of 50</dd></div>
+          <div><dt>District rank correlation</dt><dd data-draw="fact" data-source="in_facts" data-field="rank_spearman" data-row="0" data-fmt="s3">0.980</dd></div>
+          <div><dt>Districts with a stable rank</dt><dd><span data-draw="fact" data-source="in_facts" data-field="stable_districts" data-row="0" data-fmt="int">412</span> of <span data-draw="fact" data-source="in_facts" data-field="districts" data-row="0" data-fmt="int">784</span></dd></div>
+        </dl>
+      </section>
+      <section class="s6" aria-labelledby="h-agree">
+        <h2 id="h-agree">Where the 4 models disagree</h2>
+        <p class="lead">Each base model puts its own top 15% of land in the high classes. A cell is contested when 1, 2 or 3 of the 4 models do so. Each row shows how much land gets that count, and how many held-out samples with that count are landslides.</p>
+        <p class="legend"><span><i class="sw bar2"></i>Share of land</span><span><i class="sw bar"></i>Landslide share of held-out samples</span></p>
+        <div data-draw="agree-chart" data-source="in_agreement"></div>
+        <dl class="figs">
+          <div><dt>Land that is contested</dt><dd data-draw="fact" data-source="in_facts" data-field="agree_contested_land" data-row="0" data-fmt="pct1">12.2%</dd></div>
+          <div><dt>High classes contested</dt><dd data-draw="fact" data-source="in_facts" data-field="agree_contested_top15" data-row="0" data-fmt="pct1">36.6%</dd></div>
+          <div><dt>AUC where all agree</dt><dd><span class="hold" data-draw="fact" data-source="in_facts" data-field="agree_auc_agreed" data-row="0" data-fmt="auc">0.970</span></dd></div>
+          <div><dt>AUC where they disagree</dt><dd><span class="flag" data-draw="fact" data-source="in_facts" data-field="agree_auc_contested" data-row="0" data-fmt="auc">0.832</span></dd></div>
+        </dl>
+        <p style="margin-top:12px">Most contested districts: <span data-draw="contested-list" data-source="in_districts">—</span></p>
+        <p style="margin-top:12px"><button type="button" class="btn small" data-go="map" data-layer="votes">Show agreement on the map</button></p>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-other">
+        <h2 id="h-other">Other checks</h2>
+        <p class="lead">A red circle marks a coverage more than 2 points under its target, a rank correlation below 0.3, or an AUC below 0.85.</p>
+        <div class="tw">
+          <table class="static" data-source="in_facts" data-row-key="name" aria-label="Other checks">
+            <thead><tr><th data-field="name">Check</th><th class="n" data-field="value">Result</th><th data-field="target">Target or comparison</th></tr></thead>
+            <tbody data-draw="other-rows" data-source="in_facts"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="s5" aria-labelledby="h-nasa">
+        <h2 id="h-nasa">Independent NASA records</h2>
+        <p>The NASA Global Landslide Catalog has <span data-draw="fact" data-source="in_facts" data-field="nasa_records" data-row="0" data-fmt="int">1,265</span> records in India. <span data-draw="fact" data-source="in_facts" data-field="nasa_good_records" data-row="0" data-fmt="int">605</span> of them have a location error of 5 km or less. <span data-draw="fact" data-source="in_facts" data-field="nasa_cells" data-row="0" data-fmt="int">255</span> cells are 3 cells or more from any GSI record, so the model never saw them.</p>
+        <ul class="cl" style="margin-top:12px">
+          <li><span>AUC on all land</span><span class="hold" data-draw="fact" data-source="in_facts" data-field="nasa_land_auc" data-row="0" data-fmt="auc">0.908</span></li>
+          <li><span>AUC in hilly terrain</span><span class="flag" data-draw="fact" data-source="in_facts" data-field="nasa_hilly_auc" data-row="0" data-fmt="auc">0.763</span></li>
+          <li><span>AUC in hilly terrain, without road distance</span><span class="flag" data-draw="fact" data-source="in_facts" data-field="nasa_no_road_hilly_auc" data-row="0" data-fmt="auc">0.724</span></li>
+        </ul>
+        <p style="margin-top:12px">On all land, the plains make the test easy. In the hills, the model must rank one slope against the next, and it is weaker there.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="sheet" id="p-method" role="tabpanel" aria-labelledby="t-method" hidden>
+    <div class="row">
+      <section class="s12" aria-labelledby="h-flow">
+        <h2 id="h-flow">Pipeline</h2>
+        <ol class="flow">
+          <li><b>Inventory</b><span data-draw="fact" data-source="in_facts" data-field="records" data-row="0" data-fmt="int">30,810</span> GSI landslide records on land</li>
+          <li><b>Grid</b><span data-draw="fact" data-source="in_facts" data-field="variables" data-row="0" data-fmt="int">24</span> variables on 450 m cells in EPSG:7755</li>
+          <li><b>Samples</b><span data-draw="fact" data-source="in_facts" data-field="landslide_cells" data-row="0" data-fmt="int">21,329</span> landslide cells and <span data-draw="fact" data-source="in_facts" data-field="negative_cells" data-row="0" data-fmt="int">42,636</span> other cells</li>
+          <li><b>Folds</b>100 km spatial blocks with a 10 km buffer, 5 folds</li>
+          <li><b>Models</b>Logistic regression, random forest, LightGBM and the cascade network</li>
+          <li><b>Stack</b>A logistic meta-model combines the 4 outputs</li>
+          <li><b>Outputs</b><span data-draw="fact" data-source="in_facts" data-field="scored_cells" data-row="0" data-fmt="int">15,504,139</span> cells in 5 classes, <span data-draw="fact" data-source="in_facts" data-field="districts" data-row="0" data-fmt="int">784</span> districts, 30 hotspots</li>
+        </ol>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-nn">
+        <h2 id="h-nn">Cascade-forward network</h2>
+        <p class="lead">Each layer gets the inputs and every earlier layer, as in MATLAB cascadeforwardnet. Training uses Levenberg-Marquardt with a mean squared error, and stops after 6 validation failures, as MATLAB trainlm does.</p>
+        <div data-draw="cascade-diagram" data-source="in_facts"></div>
+      </section>
+      <section class="s5" aria-labelledby="h-stack">
+        <h2 id="h-stack">Stacked ensemble</h2>
+        <p class="lead">The meta-model weights the logit of each base model. The line width shows the weight. The AUC is the mean of the spatial folds.</p>
+        <div data-draw="stack-diagram" data-source="in_facts in_leaderboard"></div>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s6" aria-labelledby="h-shap">
+        <h2 id="h-shap">What drives the score</h2>
+        <p class="lead">Mean absolute SHAP value of the LightGBM model for the 12 strongest of the 24 variables.</p>
+        <div data-draw="shap-chart" data-source="in_shap"></div>
+      </section>
+      <section class="s6" aria-labelledby="h-abl">
+        <h2 id="h-abl">Remove one group of variables</h2>
+        <p class="lead">Hilly-terrain AUC of LightGBM with spatial folds. The dashed line is the AUC with all 24 variables.</p>
+        <div data-draw="ablation-chart" data-source="in_ablation"></div>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s8" aria-labelledby="h-brief">
+        <h2 id="h-brief">Problem statement coverage</h2>
+        <div class="tw">
+          <table class="static" aria-label="Requirement coverage">
+            <thead><tr><th>Requirement of the brief</th><th>What this project does</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="wrap">Obtain historical landslide data</td><td class="wrap">GSI national inventory, <span data-draw="fact" data-source="in_facts" data-field="records" data-row="0" data-fmt="int">30,810</span> records on land. The NASA Global Landslide Catalog gives an independent test.</td><td><span class="hold">Done</span></td></tr>
+              <tr><td class="wrap">Factors such as distance to roads, faults and streams, and land use</td><td class="wrap"><span data-draw="fact" data-source="in_facts" data-field="variables" data-row="0" data-fmt="int">24</span> variables: terrain, hydrology, land cover, roads, faults, lineaments, rivers, rainfall, seismic zone, earthquakes, geological age and lithology.</td><td><span class="hold">Done</span></td></tr>
+              <tr><td class="wrap">Stage 1: pre-process the spatial data</td><td class="wrap">All layers are on one 450 m grid of India in EPSG:7755. Terrain comes from a 90 m DEM and is then averaged.</td><td><span class="hold">Done in Python</span></td></tr>
+              <tr><td class="wrap">Stage 2: cascade neural network</td><td class="wrap">Cascade-forward network with <span data-draw="fact" data-source="in_facts" data-field="cascade_parameters" data-row="0" data-fmt="int">679</span> weights and Levenberg-Marquardt training, as in MATLAB trainlm.</td><td><span class="hold">Done in PyTorch</span></td></tr>
+              <tr><td class="wrap">Stage 3: risk map with 24 variables</td><td class="wrap">Map of all of India in 5 classes, from very low to very high, with GeoTIFF output.</td><td><span class="hold">Done</span></td></tr>
+              <tr><td class="wrap">Use MATLAB toolboxes</td><td class="wrap">This MATLAB licence has no Deep Learning Toolbox and no Mapping Toolbox. The method follows the MATLAB functions, and MATLAB can read the GeoTIFF and CSV outputs.</td><td><span class="flag">Gap, stated</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="s4" aria-labelledby="h-pilot">
+        <h2 id="h-pilot">Pilot study: Oregon, USA</h2>
+        <p>The method was first tested on the Oregon landslide inventory. There, the stacked ensemble scored <b data-draw="fact" data-source="facts" data-field="cv_auc" data-row="0" data-fmt="auc">—</b> AUC with spatial folds and <b data-draw="fact" data-source="facts" data-field="recent_auc" data-row="0" data-fmt="auc">—</b> on recent events. The India model uses the same validation design.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="sheet" id="p-limits" role="tabpanel" aria-labelledby="t-limits" hidden>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-lim">
+        <h2 id="h-lim">Limits of this map</h2>
+        <ul class="list">
+          <li>The score is relative susceptibility. It is not a probability of failure in a given time.</li>
+          <li>The GSI inventory shows where teams surveyed. Areas with few surveys can score low, even when the slopes are unstable.</li>
+          <li>At new places with no survey, the hilly-terrain AUC is <span class="flag" data-draw="fact" data-source="in_facts" data-field="nasa_hilly_auc" data-row="0" data-fmt="auc">0.763</span>, not <span data-draw="fact" data-source="in_facts" data-field="hilly_auc" data-row="0" data-fmt="auc">0.955</span>.</li>
+          <li>The 4 models disagree on <span data-draw="fact" data-source="in_facts" data-field="agree_contested_top15" data-row="0" data-fmt="pct0">37%</span> of the high classes. Read contested cells with care.</li>
+          <li>The grid cell is 450 m. The map does not show single slopes.</li>
+          <li>The Copernicus DEM is a surface model, so forest canopy adds height.</li>
+          <li>The map is not an official hazard map. Use the GSI and NDMA maps for decisions.</li>
+          <li>District boundaries are from LGD. The official political map of India is from the Survey of India.</li>
+        </ul>
+      </section>
+      <section class="s5" aria-labelledby="h-read">
+        <h2 id="h-read">How to read the score</h2>
+        <p>Each cell gets a score from 0 to 1. The classes are fixed shares of land: the top 5% of land is very high, the next 10% is high, then 15% moderate, 30% low and 40% very low. A district score is the mean of its cells.</p>
+        <p>So "high" means "among the most prone 15% of India", not "a landslide is likely this year".</p>
+      </section>
+    </div>
+    <div class="row">
+      <section class="s7" aria-labelledby="h-src">
+        <h2 id="h-src">Data sources</h2>
+        <div class="tw">
+          <table class="static" aria-label="Data sources">
+            <thead><tr><th>Data</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Landslide records</td><td class="wrap">Geological Survey of India national inventory</td></tr>
+              <tr><td>Terrain</td><td class="wrap">Copernicus GLO-90 DEM, 90 m</td></tr>
+              <tr><td>Land cover</td><td class="wrap">ESA WorldCover 2021</td></tr>
+              <tr><td>Rainfall</td><td class="wrap">CHIRPS v3.0, mean annual total for 2001 to 2020</td></tr>
+              <tr><td class="wrap">Rivers, roads, geology, faults, earthquakes and seismic zones</td><td class="wrap">India-WRIS, PMGSY, MoRTH, GSI, GEM and BIS</td></tr>
+              <tr><td>Boundaries</td><td class="wrap">LGD 2024 states and districts</td></tr>
+              <tr><td>Independent checks</td><td class="wrap">NASA Global Landslide Catalog and NRSC NDEM hazard zones</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="s5" aria-labelledby="h-tools">
+        <h2 id="h-tools">Tools</h2>
+        <p>The project uses Python and PyTorch, because this MATLAB licence has no Deep Learning Toolbox and no Mapping Toolbox. The network follows MATLAB cascadeforwardnet and trainlm. MATLAB can read every output: the GeoTIFF maps and the CSV tables.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<script>
+window.LC_RISK_IMG = window.LC_RISK_IMG || '__RISK_IMG__';
+window.LC_VOTES_IMG = window.LC_VOTES_IMG || '__VOTES_IMG__';
+window.LC = (function () {
+  const num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  const fmt = {
+    auc: d3.format('.3f'), s2: d3.format('.2f'), s3: d3.format('.3f'), int: (v) => d3.format(',')(Math.round(v)),
+    pct0: d3.format('.0%'), pct1: d3.format('.1%'), dec1: d3.format('.1f'),
+    pctS: (v) => (v < 0.01 ? d3.format('.2%')(v) : d3.format('.1%')(v)), text: (v) => v
+  };
+  const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) && d.data.length ? d.data : null; };
+  const facts = () => { const d = rows('in_facts'); return d ? d[0] : null; };
+  const NS = 'http://www.w3.org/2000/svg';
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => {
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v; else el.setAttribute(k, v === true ? '' : v);
+    });
+    kids.flat(Infinity).forEach((c) => { if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c)); });
+    return el;
+  }
+  function sv(tag, attrs, ...kids) {
+    const el = document.createElementNS(NS, tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => { if (v === null || v === undefined || v === false) return; if (k === 'text') el.textContent = v; else el.setAttribute(k, v); });
+    kids.flat(Infinity).forEach((c) => { if (c) el.append(c); });
+    return el;
+  }
+  function mark(text, status) { return h('span', { class: status === 'hold' ? 'hold' : status === 'flag' ? 'flag' : null, text }); }
+  function geoWH() { const s = dash.data('in_shapes'); return s && s.status === 'ok' && s.data && s.data.width ? [s.data.width, s.data.height] : [1000, 1142.183]; }
+  const LETTERS = 'ABCDEFG';
+  function zoneIndex(sx, sy) {
+    const [W, H] = geoWH();
+    const c = Math.min(5, Math.max(0, Math.floor(sx / (W / 6))));
+    const r = Math.min(6, Math.max(0, Math.floor(sy / (H / 7))));
+    return [r, c];
+  }
+  function zoneOf(sx, sy) { if (!isFinite(sx) || !isFinite(sy)) return ''; const [r, c] = zoneIndex(sx, sy); return LETTERS[r] + (c + 1); }
+  const MODES = {
+    score: { label: 'District mean score, all 24 variables', field: 'score', cuts: [0.05, 0.15, 0.3, 0.5], f: fmt.s2 },
+    high: { label: 'Share of district land in the high or very high class', field: 'high', cuts: [0.1, 0.3, 0.5, 0.7], f: fmt.pct0 },
+    score_no_road: { label: 'District mean score without road distance', field: 'score_no_road', cuts: [0.05, 0.15, 0.3, 0.5], f: fmt.s2 },
+    classes: { label: '450 m susceptibility classes', raster: 'classes' },
+    votes: { label: 'Base models that put the cell in their top 15%', raster: 'votes' }
+  };
+  function klass(m, r) { if (!r || !m.cuts) return 0; const v = num(r[m.field]); return isFinite(v) ? 1 + d3.bisectRight(m.cuts, v) : 0; }
+  const state = { mode: 'score', state: '', selected: null, picked: false, tab: 'map', showAll: false, query: '' };
+  function ensureSel() {
+    if (state.picked) return;
+    const d = rows('in_districts'); if (!d) return;
+    const top = d.find((r) => +r.rank === 1); if (top) { state.selected = String(top.id); state.picked = true; }
+  }
+  function select(id) { state.picked = true; state.selected = id === null ? null : String(id); ['map', 'detail', 'district-rows'].forEach((n) => dash.draw(n)); }
+  function setState(name) { state.state = name || ''; ['state-pick', 'map', 'district-rows', 'states-top', 'states-all'].forEach((n) => dash.draw(n)); }
+  function setMode(mode) { state.mode = MODES[mode] ? mode : 'score'; const s = document.getElementById('lc-layer'); if (s) s.value = state.mode; ['map', 'key'].forEach((n) => dash.draw(n)); }
+  const TABS = ['map', 'rankings', 'evidence', 'method', 'limits'];
+  const TAB_NAMES = { map: 'Map', rankings: 'Rankings', evidence: 'Evidence', method: 'Method', limits: 'Limits' };
+  function showTab(id, focus) {
+    if (TABS.indexOf(id) < 0) id = 'map';
+    state.tab = id;
+    TABS.forEach((t) => {
+      const b = document.getElementById('t-' + t), p = document.getElementById('p-' + t);
+      if (!b || !p) return;
+      const sel = t === id;
+      b.setAttribute('aria-selected', String(sel)); b.tabIndex = sel ? 0 : -1; p.hidden = !sel;
+      if (sel && focus) b.focus();
+    });
+    const tools = document.getElementById('lc-tools'); if (tools) tools.hidden = id !== 'map';
+    const no = document.getElementById('lc-sheetno'); if (no) no.textContent = (TABS.indexOf(id) + 1) + ' of ' + TABS.length + ', ' + TAB_NAMES[id];
+    try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) { /* a sandboxed frame can refuse history changes */ }
+  }
+  function tipAt(box, tip, event, lines) {
+    tip.replaceChildren();
+    lines.filter(Boolean).forEach((p, i) => tip.append(h(i === 0 ? 'b' : 'div', { text: p })));
+    tip.hidden = false;
+    const r = box.getBoundingClientRect();
+    let x = event.clientX - r.left + 16, y = event.clientY - r.top + 16;
+    if (x + tip.offsetWidth > r.width) x = Math.max(4, event.clientX - r.left - tip.offsetWidth - 16);
+    if (y + tip.offsetHeight > r.height) y = Math.max(4, event.clientY - r.top - tip.offsetHeight - 16);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hover(box, target, lines) {
+    let tip = box.querySelector(':scope > .tip');
+    if (!tip) { tip = h('div', { class: 'tip' }); tip.hidden = true; box.append(tip); }
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    target.addEventListener('pointermove', (e) => tipAt(box, tip, e, lines()));
+    target.addEventListener('pointerleave', () => { tip.hidden = true; });
+  }
+  function districtLines(r, n) {
+    return [r.district + ', ' + r.state, 'Zone ' + zoneOf(+r.sx, +r.sy) + ', rank ' + r.rank + ' of ' + n, 'Mean score ' + fmt.s3(+r.score),
+      'High or very high land ' + fmt.pct1(+r.high), 'GSI records ' + fmt.int(+r.records), 'Models disagree on ' + fmt.pct0(+r.contested) + ' of the land'];
+  }
+  function hotLines(p) {
+    return ['Hotspot ' + p.rank + ': ' + p.district, p.state + ', zone ' + zoneOf(+p.sx, +p.sy), '10 km score ' + fmt.s3(+p.score),
+      'GSI records within 10 km ' + fmt.int(+p.records), (+p.lat).toFixed(2) + ' N, ' + (+p.lon).toFixed(2) + ' E'];
+  }
+  function checks() {
+    const f = facts(), t = rows('in_tests') || [];
+    if (!f) return null;
+    const tt = (s) => t.find((r) => String(r.test).indexOf(s) >= 0) || {};
+    const W = tt('Western Himalaya'), E = tt('Eastern Himalaya'), S = tt('Western Ghats'), R = tt('2018');
+    const auc = [
+      { name: 'Random folds, hilly terrain', v: +f.leaky_hilly_auc, kind: 'control', note: 'Higher than spatial folds, so random folds leak.' },
+      { name: 'Spatial folds, all of India', v: +f.cv_auc, c: +f.cascade_cv_auc, note: '100 km blocks, 10 km buffer, 5 folds.' },
+      { name: 'Spatial folds, hilly terrain', v: +f.hilly_auc, c: +f.cascade_hilly_auc, note: 'Cells with a local relief of 300 m or more.' },
+      { name: 'Hold out the Western Himalaya', v: +W.auc, c: +W.cascade_auc, note: fmt.int(+W.landslide_cells) + ' landslide cells in the test.' },
+      { name: 'Hold out the Eastern Himalaya and Northeast', v: +E.auc, c: +E.cascade_auc, note: fmt.int(+E.landslide_cells) + ' landslide cells in the test.' },
+      { name: 'Hold out the Western Ghats and South', v: +S.auc, c: +S.cascade_auc, note: fmt.int(+S.landslide_cells) + ' landslide cells in the test.' },
+      { name: 'Western Ghats and South, hilly cells', v: +S.hilly_auc, note: 'The weakest region test.' },
+      { name: 'Events from 2018 onward', v: +R.auc, c: +R.cascade_auc, note: fmt.int(+f.recent_cells) + ' new landslide cells.' },
+      { name: 'Hilly terrain without road distance', v: +f.no_road_hilly_auc, note: 'LightGBM without the road variable.' },
+      { name: 'NASA records at new places, all land', v: +f.nasa_land_auc, note: fmt.int(+f.nasa_cells) + ' cells away from GSI records.' },
+      { name: 'NASA records at new places, hilly', v: +f.nasa_hilly_auc, note: 'The number for places with no survey.' },
+      { name: 'NASA hilly, without road distance', v: +f.nasa_no_road_hilly_auc, note: 'The hardest test.' },
+      { name: 'Shuffled labels', v: +f.perm_mean, kind: 'control', note: 'Mean of ' + f.perm_runs + ' runs. Near 0.5, so labels do not leak.' }
+    ].map((c) => Object.assign({ kind: 'test' }, c));
+    auc.forEach((c) => { c.status = c.kind === 'control' ? 'control' : (c.v < 0.85 ? 'flag' : 'hold'); });
+    const other = [
+      { name: 'Conformal coverage, all cells', value: fmt.pct1(+f.conformal), target: 'Target 90%', status: +f.conformal >= 0.88 ? 'hold' : 'flag' },
+      { name: 'Conformal coverage, landslide cells', value: fmt.pct1(+f.conformal_landslide), target: 'Target 90%', status: +f.conformal_landslide >= 0.88 ? 'hold' : 'flag' },
+      { name: 'Rank agreement with NRSC zones, Himachal Pradesh', value: fmt.s2(+f.ndem_hp), target: 'Spearman; 1 is full agreement', status: +f.ndem_hp >= 0.3 ? 'hold' : 'flag' },
+      { name: 'Rank agreement with NRSC zones, Uttarakhand', value: fmt.s2(+f.ndem_uk), target: 'Spearman; 1 is full agreement', status: +f.ndem_uk >= 0.3 ? 'hold' : 'flag' },
+      { name: 'Rank agreement with NRSC zones, Northeast', value: fmt.s2(+f.ndem_ner), target: 'Spearman; 1 is full agreement', status: +f.ndem_ner >= 0.3 ? 'hold' : 'flag' },
+      { name: 'Ensemble AUC where the 4 models disagree', value: fmt.auc(+f.agree_auc_contested), target: 'Where all 4 agree: ' + fmt.auc(+f.agree_auc_agreed), status: +f.agree_auc_contested >= 0.85 ? 'hold' : 'flag' }
+    ];
+    return { auc, other };
+  }
+  let uid = 0;
+  function dims(items, lo, hi, W) {
+    W = W || 440;
+    const id = 'lc-ah' + (++uid), top = 30, step = 58, H = top + 8 + items.length * step;
+    const x = (v) => 20 + ((v - lo) / (hi - lo)) * (W - 40);
+    const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'dims', role: 'img',
+      'aria-label': items.map((it) => it.label + ': from ' + it.fa + ' to ' + it.fb + ', a gap of ' + it.fd).join('. ') });
+    svg.append(sv('defs', null, sv('marker', { id, viewBox: '0 0 10 10', refX: '10', refY: '5', markerWidth: '8', markerHeight: '8', orient: 'auto-start-reverse' }, sv('path', { d: 'M0,1 L10,5 L0,9 Z', class: 'ah' }))));
+    svg.append(sv('line', { x1: x(lo), x2: x(hi), y1: top, y2: top, class: 'ax' }));
+    for (let i = 0; i <= Math.round((hi - lo) / 0.05); i++) {
+      const t = lo + i * 0.05, tx = x(t);
+      svg.append(sv('line', { x1: tx, x2: tx, y1: top - 4, y2: top + 4, class: 'ax' }), sv('text', { x: tx, y: top - 10, 'text-anchor': 'middle', class: 'tl', text: t.toFixed(2) }));
+    }
+    items.forEach((it, i) => {
+      const y = top + 26 + i * step, xa = x(it.a), xb = x(it.b), mid = (xa + xb) / 2;
+      svg.append(sv('line', { x1: xa, x2: xa, y1: top, y2: y + 7, class: 'ext' }), sv('line', { x1: xb, x2: xb, y1: top, y2: y + 7, class: 'ext' }));
+      svg.append(sv('circle', { cx: xa, cy: top, r: 4, class: 'pt' }), sv('circle', { cx: xb, cy: top, r: 4, class: 'pt' }));
+      svg.append(sv('line', { x1: xb + 1, x2: xa - 1, y1: y, y2: y, class: 'dim', 'marker-start': 'url(#' + id + ')', 'marker-end': 'url(#' + id + ')' }));
+      svg.append(sv('text', { x: mid, y: y - 7, 'text-anchor': 'middle', class: 'dl', text: 'Δ ' + it.fd }));
+      svg.append(sv('text', { x: xb - 7, y: y + 5, 'text-anchor': 'end', class: 'dv', text: it.fb }));
+      svg.append(sv('text', { x: xa + 7, y: y + 5, 'text-anchor': 'start', class: 'dv', text: it.fa }));
+      svg.append(sv('text', { x: Math.min(Math.max(mid, 110), W - 110), y: y + 22, 'text-anchor': 'middle', class: 'dn', text: it.label }));
+      if (it.flagB) svg.append(sv('ellipse', { cx: xb - 25, cy: y, rx: 27, ry: 12, class: 'ring', transform: 'rotate(-4 ' + (xb - 25) + ' ' + y + ')' }));
+    });
+    return svg;
+  }
+  function hbars(el, list, o) {
+    el.replaceChildren();
+    const box = h('div', { class: 'hb' });
+    const lo = o.min || 0, max = o.max || d3.max(list, (r) => Math.max(...o.series.map((s) => s.value(r)))) || 1;
+    const pos = (v) => Math.max(0, Math.min(100, ((v - lo) / (max - lo)) * 100));
+    list.forEach((r) => {
+      const track = h('div', { class: 'track' });
+      o.series.forEach((s) => {
+        const lane = h('div', { class: 'lane' });
+        if (s.dot) lane.append(h('span', { class: 'dot', style: 'left:' + pos(s.value(r)) + '%' }));
+        else lane.append(h('span', { class: 'fill ' + (s.cls || ''), style: 'width:' + pos(s.value(r)) + '%' }));
+        if (o.ref !== undefined) lane.append(h('span', { class: 'refl', style: 'left:' + pos(o.ref) + '%' }));
+        track.append(lane);
+      });
+      const row = h('div', { class: 'hbr' }, h('span', { class: 'nm', text: o.label(r) }), track, h('span', { class: 'v' }, o.valueText(r)));
+      hover(box, row, () => o.tip(r));
+      box.append(row);
+    });
+    el.append(box);
+  }
+  function stateBars(el, list) {
+    el.replaceChildren();
+    const max = d3.max(list, (r) => Math.max(+r.score, +r.score_no_road)) || 1;
+    const ol = h('ol', { class: 'bars' });
+    list.forEach((r) => {
+      const sel = state.state === r.state;
+      const track = h('span', { class: 'track' }, h('span', { class: 'fill', style: 'width:' + (+r.score / max * 100) + '%' }), h('span', { class: 'tickm', style: 'left:' + (+r.score_no_road / max * 100) + '%' }));
+      const b = h('button', { type: 'button', class: 'barrow', 'aria-pressed': String(sel), 'aria-label': r.state + ', rank ' + r.rank + ', mean score ' + fmt.s3(+r.score) + ', without road distance ' + fmt.s3(+r.score_no_road) },
+        h('span', { class: 'rk', text: r.rank }), h('span', { class: 'nm', text: r.state }), track, h('span', { class: 'v', text: fmt.s3(+r.score) }));
+      b.addEventListener('click', () => setState(sel ? '' : r.state));
+      hover(ol, b, () => [r.state, 'Mean score ' + fmt.s3(+r.score) + ' (rank ' + r.rank + ')', 'Without road distance ' + fmt.s3(+r.score_no_road) + ' (rank ' + r.rank_no_road + ')',
+        'High or very high land ' + fmt.pct0(+r.high), 'GSI records ' + fmt.int(+r.records)]);
+      ol.append(h('li', null, b));
+    });
+    el.append(ol);
+  }
+  // Rasters: each pixel stores its code (1 to 5) in its alpha value (249 + code). Paint the colours of the current theme.
+  const raster = { classes: { src: () => window.LC_RISK_IMG, vars: ['--r1', '--r2', '--r3', '--r4', '--r5'] }, votes: { src: () => window.LC_VOTES_IMG, vars: ['--v0', '--v1', '--v2', '--v3', '--v4'] } };
+  function decode(src) {
+    return new Promise((resolve) => {
+      if (!src || src.indexOf('__') === 0) { resolve(null); return; }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+          const px = g.getImageData(0, 0, c.width, c.height).data, codes = new Uint8Array(c.width * c.height);
+          for (let i = 0, j = 3; i < codes.length; i++, j += 4) { const a = px[j]; codes[i] = a >= 250 ? a - 249 : 0; }
+          resolve({ w: c.width, h: c.height, codes });
+        } catch (e) { resolve(null); }
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+  function rgb(hex) { const m = /#?([0-9a-f]{6})/i.exec(hex || ''); const n = m ? parseInt(m[1], 16) : 8421504; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function paint(dec, vars) {
+    const root = document.getElementById('lc'), cs = getComputedStyle(root), cols = vars.map((v) => rgb(cs.getPropertyValue(v).trim()));
+    const c = document.createElement('canvas'); c.width = dec.w; c.height = dec.h;
+    const g = c.getContext('2d'), out = g.createImageData(dec.w, dec.h), d = out.data;
+    for (let i = 0, j = 0; i < dec.codes.length; i++, j += 4) { const k = dec.codes[i]; if (!k) continue; const col = cols[k - 1]; d[j] = col[0]; d[j + 1] = col[1]; d[j + 2] = col[2]; d[j + 3] = 255; }
+    g.putImageData(out, 0, 0);
+    return c.toDataURL('image/png');
+  }
+  async function rasterUrl(name) {
+    const r = raster[name];
+    if (r.dec === undefined) r.dec = await decode(r.src());
+    if (!r.dec) return r.src();
+    const key = getComputedStyle(document.getElementById('lc')).getPropertyValue('--paper').trim();
+    r.cache = r.cache || {};
+    if (!r.cache[key]) r.cache[key] = paint(r.dec, r.vars);
+    return r.cache[key];
+  }
+  function codeAt(name, fx, fy) { const r = raster[name]; if (!r || !r.dec) return 0; const x = Math.floor(fx * r.dec.w), y = Math.floor(fy * r.dec.h); return x < 0 || y < 0 || x >= r.dec.w || y >= r.dec.h ? 0 : r.dec.codes[y * r.dec.w + x]; }
+  function applyTheme(t, save) {
+    const root = document.documentElement;
+    if (t === 'light' || t === 'dark') root.setAttribute('data-lc-theme', t); else root.removeAttribute('data-lc-theme');
+    document.querySelectorAll('#lc [data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === (t || 'auto'))));
+    if (save) { try { localStorage.setItem('lc-theme', t || 'auto'); } catch (e) { /* storage can be blocked */ } }
+    if (MODES[state.mode].raster) dash.draw('map');
+  }
+  const record = {
+    set(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; },
+    reset(n, nh) { this.n = n; this.nh = nh; this.t = 0; this.hi = 0; this.hot = 0; this.best = null; this.set('lc-r-zone', 'A1'); this.set('lc-r-n', '0 of ' + n); this.set('lc-r-high', '0'); this.set('lc-r-hot', '0 of ' + nh); },
+    add(r) { this.t += 1; if (+r.high >= 0.5) this.hi += 1; if (!this.best || +r.score > +this.best.score) this.best = r; },
+    show(zone, hot) {
+      this.hot = hot; this.set('lc-r-zone', zone); this.set('lc-r-n', this.t + ' of ' + this.n); this.set('lc-r-high', String(this.hi)); this.set('lc-r-hot', hot + ' of ' + this.nh);
+      this.set('lc-status', 'Zone ' + zone + ': ' + this.t + ' districts checked. ' + (this.best ? this.best.district + ', ' + this.best.state + ' leads with ' + fmt.s3(+this.best.score) + '.' : ''));
+    },
+    finish(zones) {
+      const msg = 'Scan complete: ' + this.t + ' districts in ' + zones + ' zones. ' + this.hi + ' districts have half or more of their land in the high classes. Most prone: ' +
+        (this.best ? this.best.district + ', ' + this.best.state + ' (' + fmt.s3(+this.best.score) + ').' : '');
+      this.set('lc-r-zone', 'Done'); this.set('lc-status', msg); this.set('lc-live', msg);
+    }
+  };
+  return { num, fmt, rows, facts, h, sv, mark, zoneOf, zoneIndex, LETTERS, MODES, klass, state, ensureSel, select, setState, setMode, TABS, showTab,
+    tipAt, hover, districtLines, hotLines, checks, dims, hbars, stateBars, rasterUrl, codeAt, applyTheme, record, made: null };
+})();
+</script>
+
+<script>
+dash.draw('fact', (el) => {
+  const d = LC.rows(el.dataset.source || 'in_facts');
+  if (!d) { el.textContent = '—'; return; }
+  let row = d[+(el.dataset.row || 0)];
+  if (el.dataset.where) { const i = el.dataset.where.indexOf('='); const k = el.dataset.where.slice(0, i), v = el.dataset.where.slice(i + 1); row = d.find((r) => String(r[k]) === v); }
+  if (!row) { el.textContent = '—'; return; }
+  const value = row[el.dataset.field];
+  el.textContent = el.dataset.fmt ? LC.fmt[el.dataset.fmt](LC.num(value)) : value;
+});
+
+dash.draw('checks', (el) => {
+  const c = LC.checks();
+  if (!c) { el.textContent = '—'; return; }
+  const all = c.auc.filter((x) => x.kind !== 'control').concat(c.other), flagged = all.filter((x) => x.status === 'flag').length;
+  el.textContent = all.length + ' checks, ' + flagged + ' flagged';
+});
+
+dash.draw('state-pick', (sel) => {
+  const d = LC.rows('in_states') || [];
+  sel.replaceChildren(new Option('All of India', ''), ...d.map((r) => r.state).sort().map((n) => new Option(n, n)));
+  sel.value = LC.state.state;
+  sel.onchange = () => LC.setState(sel.value);
+});
+
+dash.draw('map', {
+  mount(el) {
+    const shapes = dash.data('in_shapes'), dist = LC.rows('in_districts');
+    if (!shapes || shapes.status !== 'ok' || !shapes.data || !shapes.data.districts || !dist) { el.textContent = 'The map data did not load.'; return null; }
+    el.replaceChildren();
+    const G = shapes.data, W = G.width, H = G.height, h = LC.h;
+    const byId = new Map(dist.map((r) => [String(r.id), r]));
+    const boxes = new Map();
+    G.districts.forEach((d) => {
+      const n = (d.d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (let i = 0; i + 1 < n.length; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]); }
+      boxes.set(String(d.id), [x0, y0, x1, y1]);
+    });
+    const labs = { zt: [], zb: [], zl: [], zr: [] };
+    Object.keys(labs).forEach((k) => {
+      const box = h('div', { class: 'zlab ' + k, 'aria-hidden': 'true' });
+      const count = k === 'zt' || k === 'zb' ? 6 : 7;
+      for (let i = 0; i < count; i++) { const s = h('span', { text: k === 'zt' || k === 'zb' ? String(i + 1) : LC.LETTERS[i] }); labs[k].push(s); box.append(s); }
+      el.append(box);
+    });
+    const svgEl = LC.sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Map of India. Districts are coloured by landslide susceptibility. The Rankings sheet gives the same results as tables.' });
+    el.append(svgEl);
+    const svg = d3.select(svgEl);
+    svg.append('defs').append('clipPath').attr('id', 'lc-clip').append('rect').attr('width', W).attr('height', H);
+    svg.append('rect').attr('class', 'field').attr('width', W).attr('height', H);
+    const layer = svg.append('g').attr('clip-path', 'url(#lc-clip)').append('g');
+    const img = layer.append('image').attr('class', 'ras').attr('width', G.image_svg_width || W).attr('height', G.image_svg_height || H).attr('preserveAspectRatio', 'none').style('display', 'none');
+    const paths = layer.append('g').selectAll('path').data(G.districts).join('path').attr('class', 'd').attr('d', (d) => d.d);
+    const zl = layer.append('g').attr('class', 'zones');
+    for (let c = 1; c < 6; c++) zl.append('line').attr('x1', c * W / 6).attr('x2', c * W / 6).attr('y1', 0).attr('y2', H);
+    for (let r = 1; r < 7; r++) zl.append('line').attr('x1', 0).attr('x2', W).attr('y1', r * H / 7).attr('y2', r * H / 7);
+    layer.append('g').attr('class', 'states').selectAll('path').data(G.states).join('path').attr('d', (d) => d.d);
+    const stateHi = layer.append('path').attr('class', 'state-hi');
+    const zoneHi = layer.append('rect').attr('class', 'zone-hi').attr('width', W / 6).attr('height', H / 7).style('display', 'none');
+    const selHi = layer.append('path').attr('class', 'sel-hi'), selInk = layer.append('path').attr('class', 'sel-ink');
+    const pins = layer.append('g').attr('class', 'pins');
+    const tip = h('div', { class: 'tip' }); tip.hidden = true;
+    const zin = h('button', { type: 'button', 'aria-label': 'Zoom in', text: '+' }), zout = h('button', { type: 'button', 'aria-label': 'Zoom out', text: '−' });
+    el.append(h('div', { class: 'zbtn' }, zin, zout), tip);
+    const made = { el, svg, img, paths, pins, zoneHi, selHi, selInk, stateHi, byId, boxes, G, dist, tip, k: 1, scanning: false, lastState: undefined, rasterName: null };
+    LC.made = made;
+    const place = (t) => {
+      ['zt', 'zb'].forEach((k) => labs[k].forEach((s, c) => { const f = t.applyX((c + 0.5) * W / 6) / W; s.hidden = f < 0.03 || f > 0.97; s.style.left = 'calc(var(--fp) + ' + f + ' * (100% - 2 * var(--fp)))'; }));
+      ['zl', 'zr'].forEach((k) => labs[k].forEach((s, r) => { const f = t.applyY((r + 0.5) * H / 7) / H; s.hidden = f < 0.03 || f > 0.97; s.style.top = 'calc(var(--fp) + ' + f + ' * (100% - 2 * var(--fp)))'; }));
+    };
+    const sizePins = (k) => { pins.selectAll('circle.o').attr('r', 6 / k); pins.selectAll('circle.i').attr('r', 1.8 / k); };
+    const zoom = d3.zoom().scaleExtent([1, 16]).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]])
+      .filter((e) => (e.type === 'wheel' ? e.ctrlKey : !e.button))
+      .on('zoom', (e) => { layer.attr('transform', e.transform); made.k = e.transform.k; place(e.transform); sizePins(e.transform.k); });
+    svg.call(zoom).on('dblclick.zoom', null);
+    place(d3.zoomIdentity);
+    made.go = (t) => svg.call(zoom.transform, t);
+    made.zoomTo = (b, kmax) => {
+      if (!b) { made.go(d3.zoomIdentity); return; }
+      const k = Math.min(kmax || 16, 0.86 / Math.max((b[2] - b[0]) / W, (b[3] - b[1]) / H, 1e-6));
+      made.go(d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(1, k)).translate(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2));
+    };
+    made.boxOf = (ids) => { let b = null; ids.forEach((id) => { const x = boxes.get(String(id)); if (!x) return; b = b ? [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])] : x.slice(); }); return b; };
+    zin.addEventListener('click', () => svg.call(zoom.scaleBy, 1.6));
+    zout.addEventListener('click', () => svg.call(zoom.scaleBy, 1 / 1.6));
+    made.focus = (sx, sy, k) => made.go(d3.zoomIdentity.translate(W / 2, H / 2).scale(k || 6).translate(-sx, -sy));
+    made.drawPins = (list) => {
+      pins.selectAll('g').data(list, (d) => d.rank).join((enter) => { const g = enter.append('g').attr('class', 'pin'); g.append('circle').attr('class', 'o'); g.append('circle').attr('class', 'i'); return g; })
+        .attr('transform', (d) => 'translate(' + (+d.sx) + ',' + (+d.sy) + ')')
+        .on('pointermove', (e, d) => LC.tipAt(el, tip, e, LC.hotLines(d)))
+        .on('pointerleave', () => { tip.hidden = true; });
+      sizePins(made.k);
+    };
+    paths.on('pointermove', (e, d) => {
+      const r = byId.get(String(d.id)); if (!r) return;
+      const lines = LC.districtLines(r, dist.length);
+      if (made.rasterName) {
+        const [mx, my] = d3.pointer(e, layer.node());
+        const code = LC.codeAt(made.rasterName, mx / (G.image_svg_width || W), my / (G.image_svg_height || H));
+        if (code && made.rasterName === 'classes') lines.splice(1, 0, '450 m cell: ' + ['very low', 'low', 'moderate', 'high', 'very high'][code - 1] + ' class');
+        if (code && made.rasterName === 'votes') lines.splice(1, 0, '450 m cell: ' + (code - 1) + ' of 4 models say high');
+      }
+      LC.tipAt(el, tip, e, lines);
+    }).on('pointerleave', () => { tip.hidden = true; }).on('click', (e, d) => LC.select(d.id));
+    made.scan = () => {
+      if (made.scanning) return;
+      if (LC.MODES[LC.state.mode].raster) LC.setMode('score');
+      if (LC.state.state) LC.setState('');
+      made.zoomTo(null);
+      const m = LC.MODES[LC.state.mode], hot = LC.rows('in_hotspots') || [];
+      const zones = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 6; c++) zones.push({ r, c, ds: [], hs: [] });
+      dist.forEach((r) => { const [zr, zc] = LC.zoneIndex(+r.sx, +r.sy); zones[zr * 6 + zc].ds.push(r); });
+      hot.forEach((p) => { const [zr, zc] = LC.zoneIndex(+p.sx, +p.sy); zones[zr * 6 + zc].hs.push(p); });
+      const live = zones.filter((z) => z.ds.length || z.hs.length);
+      const node = new Map(); paths.each(function (d) { node.set(String(d.id), this); });
+      const btn = document.getElementById('lc-scan'), layerSel = document.getElementById('lc-layer');
+      made.scanning = true; el.classList.add('scanning');
+      if (btn) { btn.disabled = true; btn.textContent = 'Scanning'; }
+      if (layerSel) layerSel.disabled = true;
+      paths.attr('class', 'd');
+      selHi.attr('d', null); selInk.attr('d', null);
+      made.drawPins([]);
+      const found = [];
+      LC.record.reset(dist.length, hot.length);
+      const live0 = document.getElementById('lc-live'); if (live0) live0.textContent = 'Scan started.';
+      const quick = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      let i = 0;
+      const finish = () => {
+        made.scanning = false; el.classList.remove('scanning'); zoneHi.style('display', 'none');
+        if (btn) { btn.disabled = false; btn.textContent = 'Run India scan'; }
+        if (layerSel) layerSel.disabled = false;
+        LC.record.finish(live.length);
+        const top = dist.find((r) => +r.rank === 1);
+        if (top) LC.select(top.id); else dash.draw('map');
+      };
+      const step = () => {
+        const z = live[i];
+        zoneHi.style('display', null).attr('x', z.c * W / 6).attr('y', z.r * H / 7);
+        z.ds.forEach((r) => { const p = node.get(String(r.id)); if (p) p.setAttribute('class', 'd k' + LC.klass(m, r)); LC.record.add(r); });
+        found.push(...z.hs); made.drawPins(found);
+        LC.record.show(LC.LETTERS[z.r] + (z.c + 1), found.length);
+        i += 1;
+        made.timer = setTimeout(i < live.length ? step : finish, quick ? 0 : 230);
+      };
+      step();
+    };
+    made.stop = () => {
+      if (!made.scanning) return;
+      clearTimeout(made.timer); made.scanning = false; el.classList.remove('scanning'); zoneHi.style('display', 'none');
+      const btn = document.getElementById('lc-scan'), layerSel = document.getElementById('lc-layer');
+      if (btn) { btn.disabled = false; btn.textContent = 'Run India scan'; }
+      if (layerSel) layerSel.disabled = false;
+      LC.record.set('lc-status', 'Scan stopped. Press Run India scan to start again.');
+      dash.draw('map');
+    };
+    return made;
+  },
+  update(el, made) {
+    if (!made) return;
+    LC.ensureSel();
+    const m = LC.MODES[LC.state.mode], st = LC.state.state;
+    if (!made.scanning) {
+      made.paths.attr('class', (d) => {
+        const r = made.byId.get(String(d.id));
+        let c = 'd' + (m.raster ? '' : ' k' + LC.klass(m, r));
+        if (st && r && r.state !== st) c += ' dim';
+        return c;
+      });
+      made.drawPins(LC.rows('in_hotspots') || []);
+    }
+    made.rasterName = m.raster || null;
+    if (m.raster) {
+      const want = m.raster;
+      LC.rasterUrl(want).then((url) => { if (made.rasterName === want) made.img.attr('href', url).style('display', null); });
+    } else made.img.style('display', 'none');
+    const sel = LC.state.selected ? made.G.districts.find((d) => String(d.id) === LC.state.selected) : null;
+    made.selHi.attr('d', sel ? sel.d : null); made.selInk.attr('d', sel ? sel.d : null);
+    const sp = st ? made.G.states.find((s) => s.state === st) : null;
+    made.stateHi.attr('d', sp ? sp.d : null);
+    if (made.lastState !== st) {
+      const first = made.lastState === undefined;
+      made.lastState = st;
+      if (!first || st) made.zoomTo(st ? made.boxOf(made.dist.filter((r) => r.state === st).map((r) => r.id)) : null);
+    }
+  }
+});
+
+dash.draw('key', (el) => {
+  const m = LC.MODES[LC.state.mode], h = LC.h;
+  el.replaceChildren();
+  const list = h('ul', { class: 'key' });
+  el.append(h('p', { class: 'key-t', text: m.label }), list);
+  const row = (cls, a, b) => list.append(h('li', null, h('i', { class: 'sw ' + cls, 'aria-hidden': 'true' }), h('span', { text: a }), h('span', { class: 'n', text: b })));
+  if (m.raster === 'classes') {
+    (LC.rows('in_classes') || []).slice().reverse().forEach((r, i) => row('k' + (5 - i), r.class, LC.fmt.pct0(+r.area_share) + ' of land, ' + LC.fmt.pctS(+r.landslide_share_oof) + ' of slides'));
+    return;
+  }
+  if (m.raster === 'votes') {
+    const names = ['No model says high', '1 of 4 says high', '2 of 4 say high', '3 of 4 say high', 'All 4 say high'];
+    (LC.rows('in_agreement') || []).slice().reverse().forEach((r) => row('v' + r.votes, names[+r.votes], LC.fmt.pct1(+r.land_share) + ' of land'));
+    el.append(h('p', { class: 'muted', style: 'margin-top:8px', text: '1 to 3 votes means the models disagree: the cell is contested.' }));
+    return;
+  }
+  const d = LC.rows('in_districts') || [], counts = [0, 0, 0, 0, 0, 0], c = m.cuts;
+  d.forEach((r) => { counts[LC.klass(m, r)] += 1; });
+  const labels = ['below ' + m.f(c[0]), m.f(c[0]) + ' to ' + m.f(c[1]), m.f(c[1]) + ' to ' + m.f(c[2]), m.f(c[2]) + ' to ' + m.f(c[3]), m.f(c[3]) + ' and above'];
+  for (let k = 5; k >= 1; k--) row('k' + k, labels[k - 1], counts[k] + ' districts');
+});
+
+dash.draw('states-top', (el) => {
+  const d = LC.rows('in_states');
+  if (!d) { el.textContent = '—'; return; }
+  LC.stateBars(el, d.slice().sort((a, b) => a.rank - b.rank).slice(0, 10));
+});
+
+dash.draw('states-all', (el) => {
+  const d = LC.rows('in_states');
+  if (!d) { el.textContent = '—'; return; }
+  LC.stateBars(el, d.slice().sort((a, b) => a.rank - b.rank));
+});
+
+dash.draw('detail', (el) => {
+  LC.ensureSel();
+  const d = LC.rows('in_districts'), h = LC.h;
+  el.replaceChildren();
+  const r = d && LC.state.selected ? d.find((x) => String(x.id) === LC.state.selected) : null;
+  if (!r) { el.append(h('p', { class: 'muted', text: 'Click a district on the map, or a row on the Rankings sheet.' })); return; }
+  const inState = d.filter((x) => x.state === r.state).length;
+  el.append(h('p', { class: 'dname', text: r.district }), h('p', { class: 'dsub', text: r.state + ', zone ' + LC.zoneOf(+r.sx, +r.sy) }));
+  const dl = h('dl', { class: 'facts' });
+  const add = (k, v, status) => dl.append(h('dt', { text: k }), h('dd', null, status ? LC.mark(v, status) : v));
+  add('Rank in India', r.rank + ' of ' + d.length);
+  add('Rank in state', r.rank_in_state + ' of ' + inState);
+  add('Mean score', LC.fmt.s3(+r.score));
+  add('High or very high land', LC.fmt.pct1(+r.high));
+  add('Very high land', LC.fmt.pct1(+r.very_high));
+  add('GSI records', LC.fmt.int(+r.records) + ', ' + LC.fmt.dec1(+r.density) + ' per 100 km²');
+  add('Area', LC.fmt.int(+r.area_km2) + ' km²');
+  add('Rank without road distance', r.rank_no_road + (r.stable === 'yes' ? ', stable' : ', moves ' + r.rank_shift), r.stable === 'yes' ? null : 'flag');
+  add('All 4 models say high', LC.fmt.pct0(+r.agree_high) + ' of land');
+  add('Models disagree', LC.fmt.pct0(+r.contested) + ' of land', +r.contested >= 0.25 ? 'flag' : null);
+  el.append(dl);
+});
+
+dash.draw('gaps', (el) => {
+  const f = LC.facts();
+  el.replaceChildren();
+  if (!f) { el.textContent = '—'; return; }
+  el.append(LC.dims([
+    { label: 'Without road distance', a: +f.with_road_hilly_auc, b: +f.no_road_hilly_auc, fa: LC.fmt.auc(+f.with_road_hilly_auc), fb: LC.fmt.auc(+f.no_road_hilly_auc), fd: LC.fmt.auc(+f.with_road_hilly_auc - +f.no_road_hilly_auc) },
+    { label: 'NASA records at new places', a: +f.hilly_auc, b: +f.nasa_hilly_auc, fa: LC.fmt.auc(+f.hilly_auc), fb: LC.fmt.auc(+f.nasa_hilly_auc), fd: LC.fmt.auc(+f.hilly_auc - +f.nasa_hilly_auc), flagB: true }
+  ], 0.7, 1.0, 340));
+});
+
+dash.draw('road-dims', (el) => {
+  const f = LC.facts();
+  el.replaceChildren();
+  if (!f) { el.textContent = '—'; return; }
+  el.append(LC.dims([
+    { label: 'Hilly AUC of LightGBM without road distance', a: +f.with_road_hilly_auc, b: +f.no_road_hilly_auc, fa: LC.fmt.auc(+f.with_road_hilly_auc), fb: LC.fmt.auc(+f.no_road_hilly_auc), fd: LC.fmt.auc(+f.with_road_hilly_auc - +f.no_road_hilly_auc) }
+  ], 0.85, 1.0));
+});
+
+dash.draw('district-rows', (tb) => {
+  const d = LC.rows('in_districts'), h = LC.h;
+  tb.replaceChildren();
+  if (!d) return;
+  LC.ensureSel();
+  const q = LC.state.query.trim().toLowerCase();
+  const all = d.filter((r) => (!LC.state.state || r.state === LC.state.state) && (!q || String(r.district).toLowerCase().indexOf(q) >= 0));
+  const list = LC.state.showAll ? all : all.slice(0, 25);
+  const open = (r) => { LC.select(r.id); LC.showTab('map'); if (LC.made) LC.made.zoomTo(LC.made.boxOf([r.id]), 5); };
+  list.forEach((r) => {
+    const sel = String(r.id) === LC.state.selected;
+    const tr = h('tr', { class: sel ? 'on' : null, tabindex: '0', 'aria-selected': String(sel) });
+    tr.dataset.key = r.id;
+    [[r.rank, 'n'], [r.district], [r.state], [LC.zoneOf(+r.sx, +r.sy)], [LC.fmt.s3(+r.score), 'n'], [LC.fmt.pct0(+r.high), 'n'], [LC.fmt.int(+r.records), 'n'], [r.rank_no_road, 'n'], [r.stable], [LC.fmt.pct0(+r.contested), 'n']]
+      .forEach(([v, c]) => tr.append(h('td', { class: c || null, text: v })));
+    tr.addEventListener('click', () => open(r));
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(r); } });
+    tb.append(tr);
+  });
+  const note = document.getElementById('lc-dcount');
+  if (note) note.textContent = 'Showing ' + list.length + ' of ' + all.length + ' districts' + (LC.state.state ? ' in ' + LC.state.state : '') + (q ? ' that match "' + LC.state.query.trim() + '"' : '') + '.';
+  const more = document.getElementById('lc-more');
+  if (more) { more.hidden = all.length <= 25; more.textContent = LC.state.showAll ? 'Show the top 25' : 'Show all ' + all.length; }
+});
+
+dash.draw('hotspot-rows', (tb) => {
+  const d = LC.rows('in_hotspots'), h = LC.h;
+  tb.replaceChildren();
+  if (!d) return;
+  d.forEach((r) => {
+    const tr = h('tr', { tabindex: '0' });
+    tr.dataset.key = r.rank;
+    [[r.rank, 'n'], [r.district], [r.state], [LC.zoneOf(+r.sx, +r.sy)], [(+r.lat).toFixed(3), 'n'], [(+r.lon).toFixed(3), 'n'], [LC.fmt.s3(+r.score), 'n'], [LC.fmt.int(+r.records), 'n']]
+      .forEach(([v, c]) => tr.append(h('td', { class: c || null, text: v })));
+    const open = () => { LC.showTab('map'); if (LC.made) LC.made.focus(+r.sx, +r.sy, 6); };
+    tr.addEventListener('click', open);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    tb.append(tr);
+  });
+});
+
+dash.draw('classes-chart', (el) => {
+  const d = LC.rows('in_classes');
+  if (!d) { el.textContent = '—'; return; }
+  LC.hbars(el, d.slice().reverse(), {
+    max: 1, label: (r) => r.class,
+    series: [{ value: (r) => +r.area_share, cls: 'b2' }, { value: (r) => +r.landslide_share_oof }],
+    valueText: (r) => LC.fmt.pct0(+r.area_share) + ' / ' + LC.fmt.pctS(+r.landslide_share_oof),
+    tip: (r) => [r.class + ' class', 'Land ' + LC.fmt.pct0(+r.area_share) + ' (' + LC.fmt.int(+r.area_km2) + ' km²)', 'GSI landslide cells ' + LC.fmt.pctS(+r.landslide_share_oof), 'Frequency ratio ' + LC.fmt.s2(+r.frequency_ratio_oof)]
+  });
+});
+
+dash.draw('ladder', (el) => {
+  const c = LC.checks(), h = LC.h;
+  el.replaceChildren();
+  if (!c) { el.textContent = 'The test results did not load.'; return; }
+  const lo = 0.45, hi = 1.0, X = (v) => ((v - lo) / (hi - lo)) * 100;
+  const ticks = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
+  const axis = h('div', { class: 'plot' });
+  ticks.forEach((t) => axis.append(h('span', { class: 'tk', style: 'left:' + X(t) + '%', text: t.toFixed(1) })));
+  el.append(h('div', { class: 'lad axis', 'aria-hidden': 'true' }, h('span'), axis, h('span')));
+  c.auc.forEach((r) => {
+    const plot = h('div', { class: 'plot', 'aria-hidden': 'true' });
+    ticks.forEach((t) => plot.append(h('span', { class: 'gl', style: 'left:' + X(t) + '%' })));
+    plot.append(h('span', { class: 'ref rnd', style: 'left:' + X(0.5) + '%' }), h('span', { class: 'ref thr', style: 'left:' + X(0.85) + '%' }));
+    if (isFinite(r.c)) plot.append(h('span', { class: 'dot nn', style: 'left:' + X(r.c) + '%' }));
+    plot.append(h('span', { class: 'dot' + (r.kind === 'control' ? ' ctl' : ''), style: 'left:' + X(r.v) + '%' }));
+    const row = h('div', { class: 'lad' },
+      h('div', { class: 'nm2' }, h('span', { text: r.name }), h('small', { text: r.note })),
+      plot, h('span', { class: 'val' }, LC.mark(LC.fmt.auc(r.v), r.status)));
+    LC.hover(el, row, () => [r.name, 'Stacked ensemble AUC ' + LC.fmt.auc(r.v), isFinite(r.c) ? 'Cascade network AUC ' + LC.fmt.auc(r.c) : null,
+      r.status === 'flag' ? 'Below 0.85: flagged' : r.status === 'control' ? 'Control test' : 'Holds']);
+    el.append(row);
+  });
+});
+
+dash.draw('other-rows', (tb) => {
+  const c = LC.checks(), h = LC.h;
+  tb.replaceChildren();
+  if (!c) return;
+  c.other.forEach((r) => {
+    const tr = h('tr', null, h('td', { class: 'wrap', text: r.name }), h('td', { class: 'n' }, LC.mark(r.value, r.status)), h('td', { class: 'muted wrap', text: r.target }));
+    tr.dataset.key = r.name;
+    tb.append(tr);
+  });
+});
+
+dash.draw('model-rows', (tb) => {
+  const d = LC.rows('in_leaderboard'), h = LC.h;
+  tb.replaceChildren();
+  if (!d) return;
+  d.forEach((r) => {
+    const map = String(r.selected) === 'True';
+    const tr = h('tr', null, h('td', null, map ? LC.mark(r.label, 'hold') : r.label), h('td', { class: 'n', text: LC.fmt.auc(+r.cv_auc) }), h('td', { class: 'n', text: LC.fmt.auc(+r.hilly_auc) }),
+      h('td', { class: 'n', text: LC.fmt.auc(+r.pr_auc) }), h('td', { class: 'n', text: LC.fmt.auc(+r.brier) }));
+    tr.dataset.key = r.label;
+    tb.append(tr);
+  });
+});
+
+dash.draw('agree-chart', (el) => {
+  const d = LC.rows('in_agreement');
+  if (!d) { el.textContent = '—'; return; }
+  const names = ['No model says high', '1 of 4 says high', '2 of 4 say high', '3 of 4 say high', 'All 4 say high'];
+  LC.hbars(el, d.slice().reverse(), {
+    max: 0.8, label: (r) => names[+r.votes],
+    series: [{ value: (r) => +r.land_share, cls: 'b2' }, { value: (r) => +r.oof_landslide_share }],
+    valueText: (r) => LC.fmt.pct1(+r.land_share) + ' / ' + LC.fmt.pctS(+r.oof_landslide_share),
+    tip: (r) => [names[+r.votes], 'Share of land ' + LC.fmt.pct1(+r.land_share), 'Share of the high classes ' + LC.fmt.pct1(+r.top15_share),
+      'Held-out samples ' + LC.fmt.int(+r.oof_samples), 'Landslide share of these samples ' + LC.fmt.pctS(+r.oof_landslide_share)]
+  });
+});
+
+dash.draw('contested-list', (el) => {
+  const d = LC.rows('in_districts');
+  if (!d) { el.textContent = '—'; return; }
+  const top = d.filter((r) => +r.area_km2 >= 40).sort((a, b) => +b.contested - +a.contested).slice(0, 5);
+  el.textContent = top.map((r) => r.district + ' (' + r.state + ', ' + LC.fmt.pct0(+r.contested) + ')').join('; ') + '.';
+});
+
+dash.draw('cascade-diagram', (el) => {
+  const f = LC.facts(), sv = LC.sv;
+  el.replaceChildren();
+  if (!f) { el.textContent = '—'; return; }
+  const n0 = +f.cascade_inputs, n1 = +f.cascade_h1, n2 = +f.cascade_h2, w1 = n1 * (n0 + 1), w2 = n2 * (n0 + n1 + 1), w3 = n0 + n1 + n2 + 1;
+  const id = 'lc-nn-ah';
+  const svg = sv('svg', { viewBox: '0 0 660 330', class: 'diagram', role: 'img', 'aria-label': 'Cascade network: ' + n0 + ' inputs, hidden layers of ' + n1 + ' and ' + n2 + ' tanh units, 1 output, ' + f.cascade_parameters + ' weights.' });
+  svg.append(sv('defs', null, sv('marker', { id, viewBox: '0 0 10 10', refX: '10', refY: '5', markerWidth: '8', markerHeight: '8', orient: 'auto' }, sv('path', { d: 'M0,1 L10,5 L0,9 Z', class: 'ah' }))));
+  const box = (x, y, w, hh, a, b) => { svg.append(sv('rect', { x, y, width: w, height: hh, class: 'box' }), sv('text', { x: x + w / 2, y: y + hh / 2 - 2, 'text-anchor': 'middle', class: 'tb', text: a }), sv('text', { x: x + w / 2, y: y + hh / 2 + 16, 'text-anchor': 'middle', class: 't2', text: b })); };
+  const route = (d) => svg.append(sv('path', { d, class: 'route', 'marker-end': 'url(#' + id + ')' }));
+  box(20, 70, 120, 190, n0 + ' inputs', '23 + 7 lithology');
+  box(215, 105, 110, 120, n1 + ' tanh', w1 + ' weights');
+  box(395, 125, 100, 80, n2 + ' tanh', w2 + ' weights');
+  box(560, 140, 80, 50, '1 output', w3 + ' weights');
+  route('M140,165 H213'); route('M325,165 H393'); route('M495,165 H558');
+  route('M80,70 V40 H445 V123');
+  route('M60,260 V300 H600 V192');
+  route('M270,225 V280 H580 V192');
+  route('M110,70 V54 H620 V138');
+  svg.append(sv('text', { x: 300, y: 32, 'text-anchor': 'middle', class: 't2', text: 'inputs also feed layer 2' }));
+  svg.append(sv('text', { x: 340, y: 318, 'text-anchor': 'middle', class: 't2', text: 'inputs and layer 1 also feed the output' }));
+  svg.append(sv('text', { x: 20, y: 18, class: 'tb', text: 'Total ' + LC.fmt.int(+f.cascade_parameters) + ' weights, ' + f.cascade_seeds + ' seeds averaged' }));
+  el.append(svg);
+});
+
+dash.draw('stack-diagram', (el) => {
+  const f = LC.facts(), lb = LC.rows('in_leaderboard') || [], sv = LC.sv;
+  el.replaceChildren();
+  if (!f) { el.textContent = '—'; return; }
+  const auc = (label) => { const r = lb.find((x) => x.label === label); return r ? LC.fmt.auc(+r.cv_auc) : '—'; };
+  const models = [['Logistic regression', +f.stack_logistic], ['Random forest', +f.stack_random_forest], ['LightGBM', +f.stack_lightgbm], ['Cascade neural network', +f.stack_cascade_nn]];
+  const svg = sv('svg', { viewBox: '0 0 520 300', class: 'diagram', role: 'img', 'aria-label': 'Stack weights: ' + models.map((m) => m[0] + ' ' + LC.fmt.s2(m[1])).join(', ') + '.' });
+  models.forEach(([name, w], i) => {
+    const y = 20 + i * 68;
+    svg.append(sv('rect', { x: 10, y, width: 210, height: 50, class: 'box' }), sv('text', { x: 22, y: y + 21, class: 'tb', text: name }), sv('text', { x: 22, y: y + 40, class: 't2', text: 'AUC ' + auc(name) }));
+    const ey = 118 + i * 16, xv = 270 + i * 24;
+    svg.append(sv('path', { d: 'M220,' + (y + 25) + ' H' + xv + ' V' + ey + ' H372', class: 'route', style: 'stroke-width:' + (1 + 16 * w).toFixed(1) }));
+    svg.append(sv('text', { x: 228, y: y + 19, class: 't2', text: LC.fmt.s2(w) }));
+  });
+  svg.append(sv('rect', { x: 372, y: 100, width: 138, height: 96, class: 'box' }), sv('text', { x: 384, y: 132, class: 'tb', text: 'Stacked logistic' }),
+    sv('text', { x: 384, y: 154, class: 't2', text: 'AUC ' + auc('Stacked ensemble') }), sv('text', { x: 384, y: 174, class: 't2', text: 'makes the map' }));
+  el.append(svg);
+});
+
+dash.draw('shap-chart', (el) => {
+  const d = LC.rows('in_shap');
+  if (!d) { el.textContent = '—'; return; }
+  LC.hbars(el, d.slice(0, 12), {
+    label: (r) => r.feature, series: [{ value: (r) => +r.mean_abs_shap, cls: 'ink' }], valueText: (r) => LC.fmt.s2(+r.mean_abs_shap),
+    tip: (r) => [r.feature, 'Mean absolute SHAP ' + LC.fmt.s3(+r.mean_abs_shap), 'Variable code ' + r.code]
+  });
+});
+
+dash.draw('ablation-chart', (el) => {
+  const d = LC.rows('in_ablation');
+  if (!d) { el.textContent = '—'; return; }
+  const base = d.find((r) => r.config === 'all 24 variables');
+  LC.hbars(el, d.filter((r) => String(r.config).indexOf('leaky') < 0), {
+    min: 0.55, max: 1, ref: base ? +base.hilly_auc : undefined, label: (r) => r.config,
+    series: [{ value: (r) => +r.hilly_auc, dot: true }], valueText: (r) => LC.fmt.auc(+r.hilly_auc),
+    tip: (r) => [r.config, 'Hilly AUC ' + LC.fmt.auc(+r.hilly_auc), 'All-India AUC ' + LC.fmt.auc(+r.cv_auc), 'Variables ' + r.n_features]
+  });
+});
+
+(function wire() {
+  const root = document.getElementById('lc');
+  if (!root) return;
+  root.querySelectorAll('[role="tab"]').forEach((b) => b.addEventListener('click', () => LC.showTab(b.id.slice(2))));
+  const tl = root.querySelector('[role="tablist"]');
+  if (tl) tl.addEventListener('keydown', (e) => {
+    const i = LC.TABS.indexOf(LC.state.tab), n = LC.TABS.length;
+    const j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j >= 0) { e.preventDefault(); LC.showTab(LC.TABS[j], true); }
+  });
+  const layerSel = document.getElementById('lc-layer');
+  if (layerSel) layerSel.addEventListener('change', () => LC.setMode(layerSel.value));
+  const scan = document.getElementById('lc-scan');
+  if (scan) scan.addEventListener('click', () => { if (LC.made) LC.made.scan(); });
+  const reset = document.getElementById('lc-reset');
+  if (reset) reset.addEventListener('click', () => { if (LC.made) { LC.made.stop(); LC.made.zoomTo(null); } LC.setState(''); });
+  const q = document.getElementById('lc-q');
+  if (q) q.addEventListener('input', () => { LC.state.query = q.value; dash.draw('district-rows'); });
+  const more = document.getElementById('lc-more');
+  if (more) more.addEventListener('click', () => { LC.state.showAll = !LC.state.showAll; dash.draw('district-rows'); });
+  root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { LC.showTab(b.getAttribute('data-go')); if (b.getAttribute('data-layer')) LC.setMode(b.getAttribute('data-layer')); }));
+  root.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => LC.applyTheme(b.getAttribute('data-theme-set'), true)));
+  let theme = 'auto';
+  try { theme = localStorage.getItem('lc-theme') || 'auto'; } catch (e) { /* storage can be blocked */ }
+  try { const p = new URLSearchParams(location.search).get('theme'); if (p) theme = p; } catch (e) { /* no query string */ }
+  LC.applyTheme(theme, false);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (LC.MODES[LC.state.mode].raster) dash.draw('map'); }); } catch (e) { /* old browsers */ }
+  LC.showTab((location.hash || '').replace('#', '') || 'map');
+})();
+</script>

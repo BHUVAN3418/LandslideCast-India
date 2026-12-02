@@ -1,0 +1,758 @@
+[
+ {
+  "path": "project/india/src/01_download_vectors.py",
+  "bytes": 3694
+ },
+ {
+  "path": "project/india/src/02_download_rasters.py",
+  "bytes": 6769
+ },
+ {
+  "path": "project/india/src/03_build_grid.py",
+  "bytes": 15806
+ },
+ {
+  "path": "project/india/src/04_train_india.py",
+  "bytes": 20283
+ },
+ {
+  "path": "project/india/src/05_score_india.py",
+  "bytes": 14991
+ },
+ {
+  "path": "project/india/src/06_export_india.py",
+  "bytes": 14655
+ },
+ {
+  "path": "project/india/src/07_build_page.py",
+  "bytes": 5299
+ },
+ {
+  "path": "project/india/src/08_uncertainty.py",
+  "bytes": 7418
+ },
+ {
+  "path": "project/india/src/09_figures.py",
+  "bytes": 18087
+ },
+ {
+  "path": "project/india/src/10_report_pdf.py",
+  "bytes": 6557
+ },
+ {
+  "path": "project/india/models/cascade_nn.pt",
+  "bytes": 18236
+ },
+ {
+  "path": "project/india/models/lightgbm.txt",
+  "bytes": 4139358
+ },
+ {
+  "path": "project/india/models/sklearn_models.joblib",
+  "bytes": 22871894
+ },
+ {
+  "path": "project/india/figures/fig_agreement.png",
+  "bytes": 85540
+ },
+ {
+  "path": "project/india/figures/fig_cascade.png",
+  "bytes": 56969
+ },
+ {
+  "path": "project/india/figures/fig_classes.png",
+  "bytes": 73087
+ },
+ {
+  "path": "project/india/figures/fig_india_agreement.png",
+  "bytes": 347743
+ },
+ {
+  "path": "project/india/figures/fig_india_classes.png",
+  "bytes": 442266
+ },
+ {
+  "path": "project/india/figures/fig_models.png",
+  "bytes": 83113
+ },
+ {
+  "path": "project/india/figures/fig_shap.png",
+  "bytes": 89877
+ },
+ {
+  "path": "project/india/figures/fig_states.png",
+  "bytes": 112740
+ },
+ {
+  "path": "project/india/figures/fig_validation_ladder.png",
+  "bytes": 160207
+ },
+ {
+  "path": "project/india/dashboard/page.html",
+  "bytes": 93918
+ },
+ {
+  "path": "project/india/dashboard/LandslideCast_India.html",
+  "bytes": 2114865
+ },
+ {
+  "path": "project/india/dashboard/vendor/d3.min.js",
+  "bytes": 279706
+ },
+ {
+  "path": "project/india/dashboard/data/in_ablation.csv",
+  "bytes": 390
+ },
+ {
+  "path": "project/india/dashboard/data/in_agreement.csv",
+  "bytes": 236
+ },
+ {
+  "path": "project/india/dashboard/data/in_classes.csv",
+  "bytes": 279
+ },
+ {
+  "path": "project/india/dashboard/data/in_districts.csv",
+  "bytes": 83626
+ },
+ {
+  "path": "project/india/dashboard/data/in_facts.csv",
+  "bytes": 1349
+ },
+ {
+  "path": "project/india/dashboard/data/in_hotspots.csv",
+  "bytes": 1960
+ },
+ {
+  "path": "project/india/dashboard/data/in_leaderboard.csv",
+  "bytes": 456
+ },
+ {
+  "path": "project/india/dashboard/data/in_shap.csv",
+  "bytes": 830
+ },
+ {
+  "path": "project/india/dashboard/data/in_states.csv",
+  "bytes": 2534
+ },
+ {
+  "path": "project/india/dashboard/data/in_tests.csv",
+  "bytes": 305
+ },
+ {
+  "path": "project/india/dashboard/data/india_risk.png",
+  "bytes": 166741
+ },
+ {
+  "path": "project/india/dashboard/data/india_shapes.json",
+  "bytes": 1119706
+ },
+ {
+  "path": "project/india/dashboard/data/india_votes.png",
+  "bytes": 82370
+ },
+ {
+  "path": "project/india/results/district_ranking.csv",
+  "bytes": 88710
+ },
+ {
+  "path": "project/india/results/district_uncertainty.csv",
+  "bytes": 46494
+ },
+ {
+  "path": "project/india/results/hotspots.csv",
+  "bytes": 1672
+ },
+ {
+  "path": "project/india/results/leaderboard.csv",
+  "bytes": 742
+ },
+ {
+  "path": "project/india/results/metrics.json",
+  "bytes": 8056
+ },
+ {
+  "path": "project/india/results/oof.npz",
+  "bytes": 2377412
+ },
+ {
+  "path": "project/india/results/risk_classes.csv",
+  "bytes": 251
+ },
+ {
+  "path": "project/india/results/sample_summary.json",
+  "bytes": 186
+ },
+ {
+  "path": "project/india/results/state_ranking.csv",
+  "bytes": 3776
+ },
+ {
+  "path": "project/india/results/uncertainty.json",
+  "bytes": 4503
+ },
+ {
+  "path": "project/india/results/uncertainty_run.log",
+  "bytes": 5168
+ },
+ {
+  "path": "project/india/results/validation_external.json",
+  "bytes": 2742
+ },
+ {
+  "path": "project/india/results/india_risk_classes_450m.tif",
+  "bytes": 3017370
+ },
+ {
+  "path": "project/india/results/india_model_votes_high_450m.tif",
+  "bytes": 1825893
+ },
+ {
+  "path": "project/oregon/src/01_download.py",
+  "bytes": 6398
+ },
+ {
+  "path": "project/oregon/src/02_sampling.py",
+  "bytes": 8173
+ },
+ {
+  "path": "project/oregon/src/03_features.py",
+  "bytes": 10536
+ },
+ {
+  "path": "project/oregon/src/04_train.py",
+  "bytes": 15036
+ },
+ {
+  "path": "project/oregon/src/05_analysis.py",
+  "bytes": 18558
+ },
+ {
+  "path": "project/oregon/src/06_risk_map.py",
+  "bytes": 7531
+ },
+ {
+  "path": "project/oregon/src/07_export_dashboard.py",
+  "bytes": 5634
+ },
+ {
+  "path": "project/oregon/dashboard/data/ablation.csv",
+  "bytes": 702
+ },
+ {
+  "path": "project/oregon/dashboard/data/capture.csv",
+  "bytes": 70
+ },
+ {
+  "path": "project/oregon/dashboard/data/facts.csv",
+  "bytes": 595
+ },
+ {
+  "path": "project/oregon/dashboard/data/leaderboard.csv",
+  "bytes": 887
+ },
+ {
+  "path": "project/oregon/dashboard/data/risk_classes.csv",
+  "bytes": 301
+ },
+ {
+  "path": "project/oregon/dashboard/data/risk_map.jpg",
+  "bytes": 511344
+ },
+ {
+  "path": "project/oregon/dashboard/data/roc_recent.csv",
+  "bytes": 4528
+ },
+ {
+  "path": "project/oregon/dashboard/data/shap.csv",
+  "bytes": 912
+ },
+ {
+  "path": "project/oregon/dashboard/data/subgroups.csv",
+  "bytes": 491
+ },
+ {
+  "path": "project/oregon/dashboard/index.html",
+  "bytes": 27128
+ },
+ {
+  "path": "project/oregon/figures/01_roc_pr.png",
+  "bytes": 237593
+ },
+ {
+  "path": "project/oregon/figures/02_model_comparison.png",
+  "bytes": 65553
+ },
+ {
+  "path": "project/oregon/figures/03_ablation.png",
+  "bytes": 119731
+ },
+ {
+  "path": "project/oregon/figures/04_calibration.png",
+  "bytes": 52497
+ },
+ {
+  "path": "project/oregon/figures/05_shap.png",
+  "bytes": 189919
+ },
+ {
+  "path": "project/oregon/figures/06_study_area.png",
+  "bytes": 467142
+ },
+ {
+  "path": "project/oregon/figures/07_risk_map.png",
+  "bytes": 4695990
+ },
+ {
+  "path": "project/oregon/models/cnn_fold0.pt",
+  "bytes": 2775773
+ },
+ {
+  "path": "project/oregon/models/cnn_fold1.pt",
+  "bytes": 2775773
+ },
+ {
+  "path": "project/oregon/models/cnn_fold2.pt",
+  "bytes": 2775773
+ },
+ {
+  "path": "project/oregon/models/cnn_fold3.pt",
+  "bytes": 2775773
+ },
+ {
+  "path": "project/oregon/models/cnn_fold4.pt",
+  "bytes": 2775773
+ },
+ {
+  "path": "project/oregon/models/fusion_fold0.pt",
+  "bytes": 2843383
+ },
+ {
+  "path": "project/oregon/models/fusion_fold1.pt",
+  "bytes": 2843383
+ },
+ {
+  "path": "project/oregon/models/fusion_fold2.pt",
+  "bytes": 2843383
+ },
+ {
+  "path": "project/oregon/models/fusion_fold3.pt",
+  "bytes": 2843383
+ },
+ {
+  "path": "project/oregon/models/fusion_fold4.pt",
+  "bytes": 2843383
+ },
+ {
+  "path": "project/oregon/models/lightgbm_fold0.txt",
+  "bytes": 2237977
+ },
+ {
+  "path": "project/oregon/models/lightgbm_fold1.txt",
+  "bytes": 2995902
+ },
+ {
+  "path": "project/oregon/models/lightgbm_fold2.txt",
+  "bytes": 3193118
+ },
+ {
+  "path": "project/oregon/models/lightgbm_fold3.txt",
+  "bytes": 2435449
+ },
+ {
+  "path": "project/oregon/models/lightgbm_fold4.txt",
+  "bytes": 1333197
+ },
+ {
+  "path": "project/oregon/models/scaler_fold0.joblib",
+  "bytes": 1167
+ },
+ {
+  "path": "project/oregon/models/scaler_fold1.joblib",
+  "bytes": 1167
+ },
+ {
+  "path": "project/oregon/models/scaler_fold2.joblib",
+  "bytes": 1167
+ },
+ {
+  "path": "project/oregon/models/scaler_fold3.joblib",
+  "bytes": 1167
+ },
+ {
+  "path": "project/oregon/models/scaler_fold4.joblib",
+  "bytes": 1167
+ },
+ {
+  "path": "project/oregon/models/stack_meta.joblib",
+  "bytes": 895
+ },
+ {
+  "path": "project/oregon/results/ablation_cache.json",
+  "bytes": 2317
+ },
+ {
+  "path": "project/oregon/results/analysis.json",
+  "bytes": 6898
+ },
+ {
+  "path": "project/oregon/results/analysis.log",
+  "bytes": 4708
+ },
+ {
+  "path": "project/oregon/results/download.log",
+  "bytes": 774
+ },
+ {
+  "path": "project/oregon/results/features.log",
+  "bytes": 270
+ },
+ {
+  "path": "project/oregon/results/feature_log.json",
+  "bytes": 826
+ },
+ {
+  "path": "project/oregon/results/leaderboard.csv",
+  "bytes": 1363
+ },
+ {
+  "path": "project/oregon/results/map.log",
+  "bytes": 1611
+ },
+ {
+  "path": "project/oregon/results/model_metrics.json",
+  "bytes": 7928
+ },
+ {
+  "path": "project/oregon/results/permutation_test.json",
+  "bytes": 495
+ },
+ {
+  "path": "project/oregon/results/predictions.npz",
+  "bytes": 3610748
+ },
+ {
+  "path": "project/oregon/results/risk_map.json",
+  "bytes": 1609
+ },
+ {
+  "path": "project/oregon/results/risk_map_oregon_30m.tif",
+  "bytes": 8108218
+ },
+ {
+  "path": "project/oregon/results/sampling_log.json",
+  "bytes": 515
+ },
+ {
+  "path": "project/oregon/results/train.log",
+  "bytes": 18547
+ },
+ {
+  "path": "project/oregon/results/training_data_log.json",
+  "bytes": 769
+ },
+ {
+  "path": "project/oregon/results/oof/cnn_fold0.npz",
+  "bytes": 258868
+ },
+ {
+  "path": "project/oregon/results/oof/cnn_fold1.npz",
+  "bytes": 229236
+ },
+ {
+  "path": "project/oregon/results/oof/cnn_fold2.npz",
+  "bytes": 261092
+ },
+ {
+  "path": "project/oregon/results/oof/cnn_fold3.npz",
+  "bytes": 264236
+ },
+ {
+  "path": "project/oregon/results/oof/cnn_fold4.npz",
+  "bytes": 239412
+ },
+ {
+  "path": "project/oregon/results/oof/fusion_fold0.npz",
+  "bytes": 257380
+ },
+ {
+  "path": "project/oregon/results/oof/fusion_fold1.npz",
+  "bytes": 229244
+ },
+ {
+  "path": "project/oregon/results/oof/fusion_fold2.npz",
+  "bytes": 259608
+ },
+ {
+  "path": "project/oregon/results/oof/fusion_fold3.npz",
+  "bytes": 263640
+ },
+ {
+  "path": "project/oregon/results/oof/fusion_fold4.npz",
+  "bytes": 234940
+ },
+ {
+  "path": "project/oregon/results/oof/lightgbm_fold0.npz",
+  "bytes": 337916
+ },
+ {
+  "path": "project/oregon/results/oof/lightgbm_fold1.npz",
+  "bytes": 298380
+ },
+ {
+  "path": "project/oregon/results/oof/lightgbm_fold2.npz",
+  "bytes": 342044
+ },
+ {
+  "path": "project/oregon/results/oof/lightgbm_fold3.npz",
+  "bytes": 345036
+ },
+ {
+  "path": "project/oregon/results/oof/lightgbm_fold4.npz",
+  "bytes": 311948
+ },
+ {
+  "path": "project/oregon/results/oof/logistic_fold0.npz",
+  "bytes": 249960
+ },
+ {
+  "path": "project/oregon/results/oof/logistic_fold1.npz",
+  "bytes": 220308
+ },
+ {
+  "path": "project/oregon/results/oof/logistic_fold2.npz",
+  "bytes": 253056
+ },
+ {
+  "path": "project/oregon/results/oof/logistic_fold3.npz",
+  "bytes": 255300
+ },
+ {
+  "path": "project/oregon/results/oof/logistic_fold4.npz",
+  "bytes": 230484
+ },
+ {
+  "path": "project/oregon/results/oof/random_forest_fold0.npz",
+  "bytes": 337832
+ },
+ {
+  "path": "project/oregon/results/oof/random_forest_fold1.npz",
+  "bytes": 298296
+ },
+ {
+  "path": "project/oregon/results/oof/random_forest_fold2.npz",
+  "bytes": 341960
+ },
+ {
+  "path": "project/oregon/results/oof/random_forest_fold3.npz",
+  "bytes": 344952
+ },
+ {
+  "path": "project/oregon/results/oof/random_forest_fold4.npz",
+  "bytes": 311864
+ },
+ {
+  "path": "project/oregon/results/oof/slope_baseline_fold0.npz",
+  "bytes": 249960
+ },
+ {
+  "path": "project/oregon/results/oof/slope_baseline_fold1.npz",
+  "bytes": 220308
+ },
+ {
+  "path": "project/oregon/results/oof/slope_baseline_fold2.npz",
+  "bytes": 253056
+ },
+ {
+  "path": "project/oregon/results/oof/slope_baseline_fold3.npz",
+  "bytes": 255300
+ },
+ {
+  "path": "project/oregon/results/oof/slope_baseline_fold4.npz",
+  "bytes": 230484
+ },
+ {
+  "path": "project/requirements.txt",
+  "bytes": 353
+ },
+ {
+  "path": "project/PROJECT_GUIDE.md",
+  "bytes": 9477
+ },
+ {
+  "path": "project/decisions.md",
+  "bytes": 18023
+ },
+ {
+  "path": "project/DESIGN.md",
+  "bytes": 8862
+ },
+ {
+  "path": "project/PRODUCT.md",
+  "bytes": 3751
+ },
+ {
+  "path": "datasets/india/training/samples.parquet",
+  "bytes": 6305309
+ },
+ {
+  "path": "datasets/india/training/oof_predictions.npz",
+  "bytes": 2377412
+ },
+ {
+  "path": "datasets/india/labels/gsi_landslide_inventory.parquet",
+  "bytes": 2930628
+ },
+ {
+  "path": "datasets/india/labels/nasa_global_landslide_catalog.csv",
+  "bytes": 8479717
+ },
+ {
+  "path": "datasets/india/boundaries/lgd_states.parquet",
+  "bytes": 7878522
+ },
+ {
+  "path": "datasets/india/boundaries/lgd_districts.parquet",
+  "bytes": 24114074
+ },
+ {
+  "path": "datasets/india/boundaries/india_boundary.parquet",
+  "bytes": 3162117
+ },
+ {
+  "path": "datasets/india/context/gsi_geology_2m.parquet",
+  "bytes": 24874481
+ },
+ {
+  "path": "datasets/india/context/gsi_lineaments_250k.parquet",
+  "bytes": 7856121
+ },
+ {
+  "path": "datasets/india/context/gsi_earthquakes.parquet",
+  "bytes": 1737742
+ },
+ {
+  "path": "datasets/india/context/gem_active_faults.parquet",
+  "bytes": 22615
+ },
+ {
+  "path": "datasets/india/context/bis_seismic_zones.parquet",
+  "bytes": 3551375
+ },
+ {
+  "path": "datasets/india/context/chirps_rainfall_mean_2001_2020.tif",
+  "bytes": 950434
+ },
+ {
+  "path": "datasets/india/results/district_ranking.csv",
+  "bytes": 88710
+ },
+ {
+  "path": "datasets/india/results/district_uncertainty.csv",
+  "bytes": 46494
+ },
+ {
+  "path": "datasets/india/results/state_ranking.csv",
+  "bytes": 3776
+ },
+ {
+  "path": "datasets/india/results/hotspots.csv",
+  "bytes": 1672
+ },
+ {
+  "path": "datasets/india/results/risk_classes.csv",
+  "bytes": 251
+ },
+ {
+  "path": "datasets/india/results/leaderboard.csv",
+  "bytes": 742
+ },
+ {
+  "path": "datasets/india/results/metrics.json",
+  "bytes": 8056
+ },
+ {
+  "path": "datasets/india/results/validation_external.json",
+  "bytes": 2742
+ },
+ {
+  "path": "datasets/india/results/uncertainty.json",
+  "bytes": 4503
+ },
+ {
+  "path": "datasets/india/results/india_risk_classes_450m.tif",
+  "bytes": 3017370
+ },
+ {
+  "path": "datasets/india/results/india_model_votes_high_450m.tif",
+  "bytes": 1825893
+ },
+ {
+  "path": "datasets/india/manifest_vectors.json",
+  "bytes": 9109
+ },
+ {
+  "path": "datasets/india/manifest_rasters.json",
+  "bytes": 419
+ },
+ {
+  "path": "datasets/oregon/manifest_downloads.json",
+  "bytes": 2360
+ },
+ {
+  "path": "reports/india/LandslideCast_India_Report.md",
+  "bytes": 14186
+ },
+ {
+  "path": "reports/india/LandslideCast_India_Report.html",
+  "bytes": 1955803
+ },
+ {
+  "path": "reports/india/LandslideCast_India_Report.pdf",
+  "bytes": 1449208
+ },
+ {
+  "path": "reports/oregon/LandslideCast_Oregon_Report.md",
+  "bytes": 7741
+ },
+ {
+  "path": "reports/presentation/Viva_Guide.md",
+  "bytes": 8499
+ },
+ {
+  "path": "reports/figures/fig_agreement.png",
+  "bytes": 85540
+ },
+ {
+  "path": "reports/figures/fig_cascade.png",
+  "bytes": 56969
+ },
+ {
+  "path": "reports/figures/fig_classes.png",
+  "bytes": 73087
+ },
+ {
+  "path": "reports/figures/fig_india_agreement.png",
+  "bytes": 347743
+ },
+ {
+  "path": "reports/figures/fig_india_classes.png",
+  "bytes": 442266
+ },
+ {
+  "path": "reports/figures/fig_models.png",
+  "bytes": 83113
+ },
+ {
+  "path": "reports/figures/fig_shap.png",
+  "bytes": 89877
+ },
+ {
+  "path": "reports/figures/fig_states.png",
+  "bytes": 112740
+ },
+ {
+  "path": "reports/figures/fig_validation_ladder.png",
+  "bytes": 160207
+ }
+]

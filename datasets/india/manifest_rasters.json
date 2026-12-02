@@ -1,0 +1,20 @@
+{
+  "dem": {
+    "source": "Copernicus GLO-90",
+    "requested": 423,
+    "files": 410,
+    "not_found_ocean": 13
+  },
+  "worldcover": {
+    "source": "ESA WorldCover 2021 v200, 160 m overview",
+    "requested": 67,
+    "files": 67,
+    "not_found_ocean": 0
+  },
+  "rainfall": {
+    "source": "CHIRPS v3.0 annual mean 2001-2020",
+    "years": 20,
+    "state": "built",
+    "valid_cells": 263890
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "slido_service": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/SLIDO_Release_4p5_wMetadata_gdb/FeatureServer",
+  "tiles": [
+    [
+      41,
+      -125
+    ],
+    [
+      42,
+      -125
+    ],
+    [
+      42,
+      -124
+    ],
+    [
+      42,
+      -123
+    ],
+    [
+      43,
+      -125
+    ],
+    [
+      43,
+      -124
+    ],
+    [
+      43,
+      -123
+    ],
+    [
+      43,
+      -120
+    ],
+    [
+      43,
+      -119
+    ],
+    [
+      44,
+      -125
+    ],
+    [
+      44,
+      -124
+    ],
+    [
+      44,
+      -123
+    ],
+    [
+      44,
+      -122
+    ],
+    [
+      44,
+      -121
+    ],
+    [
+      44,
+      -120
+    ],
+    [
+      45,
+      -125
+    ],
+    [
+      45,
+      -124
+    ],
+    [
+      45,
+      -123
+    ],
+    [
+      45,
+      -122
+    ],
+    [
+      45,
+      -121
+    ],
+    [
+      45,
+      -120
+    ],
+    [
+      45,
+      -119
+    ],
+    [
+      46,
+      -125
+    ],
+    [
+      46,
+      -124
+    ],
+    [
+      46,
+      -123
+    ]
+  ],
+  "files": {
+    "dem_41_-125.tif": "skip",
+    "dem_42_-125.tif": "skip",
+    "dem_42_-124.tif": "skip",
+    "dem_42_-123.tif": "skip",
+    "dem_43_-125.tif": "skip",
+    "dem_43_-124.tif": "skip",
+    "dem_43_-123.tif": "skip",
+    "dem_43_-120.tif": "ok",
+    "dem_43_-119.tif": "skip",
+    "dem_44_-125.tif": "skip",
+    "dem_44_-124.tif": "skip",
+    "dem_44_-123.tif": "skip",
+    "dem_44_-122.tif": "skip",
+    "dem_44_-121.tif": "skip",
+    "dem_44_-120.tif": "ok",
+    "dem_45_-125.tif": "ok",
+    "dem_45_-124.tif": "ok",
+    "dem_45_-123.tif": "ok",
+    "dem_45_-122.tif": "ok",
+    "dem_45_-121.tif": "ok",
+    "dem_45_-120.tif": "ok",
+    "dem_45_-119.tif": "ok",
+    "dem_46_-125.tif": "ok",
+    "dem_46_-124.tif": "ok",
+    "dem_46_-123.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N39W126_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N42W120_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N42W123_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N42W126_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N45W120_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N45W123_Map.tif": "ok",
+    "ESA_WorldCover_10m_2021_v200_N45W126_Map.tif": "ok"
+  },
+  "retrieved_utc": "2026-11-22T09:50:41Z"
+}

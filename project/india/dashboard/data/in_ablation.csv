@@ -1,0 +1,11 @@
+config,cv_auc,hilly_auc,n_features
+all 24 variables,0.9692,0.9542,24
+all 24 random CV (leaky),0.9837,0.9764,24
+slope only,0.7349,0.601,1
+without road distance,0.9388,0.9039,23
+without rainfall,0.9668,0.9517,23
+without seismic,0.9674,0.9521,21
+without geology,0.9688,0.9535,21
+without land cover,0.9676,0.9517,20
+without hydrology,0.9684,0.953,21
+without terrain,0.9664,0.9519,15

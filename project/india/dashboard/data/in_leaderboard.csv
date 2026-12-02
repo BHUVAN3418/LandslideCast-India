@@ -1,0 +1,7 @@
+label,cv_auc,cv_auc_sd,hilly_auc,hilly_auc_sd,pr_auc,brier,selected
+Stacked ensemble,0.9695,0.0038,0.9547,0.009,0.9217,0.0608,True
+LightGBM,0.9687,0.0039,0.9534,0.0091,0.9209,0.0654,False
+Random forest,0.9678,0.0043,0.9523,0.0098,0.9141,0.0648,False
+Cascade neural network,0.9646,0.0038,0.9498,0.0092,0.9156,0.0671,False
+Logistic regression,0.9526,0.005,0.9353,0.0107,0.891,0.0794,False
+Slope baseline,0.6704,0.0517,0.499,0.0538,0.4068,0.2305,False

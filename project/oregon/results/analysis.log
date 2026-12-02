@@ -1,0 +1,158 @@
+permutation test {'n_permutations': 10, 'cv_auc_each': [0.5055112761495495, 0.4955054055484885, 0.47884326154534235, 0.5131017880488263, 0.5012158521295772, 0.5185188825316263, 0.5063439431670997, 0.5061827833013575, 0.4591904236878218, 0.4577768355085152], 'cv_auc_mean': 0.4942190451618204, 'cv_auc_sd': 0.02161985316303095, 'cv_auc_min': 0.4577768355085152, 'cv_auc_max': 0.5185188825316263, 'recent_auc_mean': 0.4950343904907292}
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+{
+ "selected_model": "stacked_ensemble",
+ "permutation_test": {
+  "n_permutations": 10,
+  "cv_auc_each": [
+   0.5055112761495495,
+   0.4955054055484885,
+   0.47884326154534235,
+   0.5131017880488263,
+   0.5012158521295772,
+   0.5185188825316263,
+   0.5063439431670997,
+   0.5061827833013575,
+   0.4591904236878218,
+   0.4577768355085152
+  ],
+  "cv_auc_mean": 0.4942190451618204,
+  "cv_auc_sd": 0.02161985316303095,
+  "cv_auc_min": 0.4577768355085152,
+  "cv_auc_max": 0.5185188825316263,
+  "recent_auc_mean": 0.4950343904907292
+ },
+ "selection_rule": "highest mean spatial CV ROC-AUC; recent-event test not used",
+ "cv_auc_block_bootstrap_ci95": [
+  0.8679798755494111,
+  0.8953008055036535
+ ],
+ "recent_vs_baselines": {
+  "slope_baseline": {
+   "delta_auc": 0.03691379412207518,
+   "ci95": [
+    0.014589515331355269,
+    0.0584113765915965
+   ]
+  },
+  "logistic": {
+   "delta_auc": 0.07599450362010174,
+   "ci95": [
+    0.05920200530198644,
+    0.09216556224497757
+   ]
+  },
+  "lightgbm": {
+   "delta_auc": 0.014179287948177022,
+   "ci95": [
+    0.009702473180372304,
+    0.018816143805423517
+   ]
+  },
+  "fusion": {
+   "delta_auc": -0.009465246450889975,
+   "ci95": [
+    -0.013396878079087803,
+    -0.005631407122805225
+   ]
+  }
+ },
+ "recent_capture_by_top_risk_share": {
+  "top_5pct": 0.3264094955489614,
+  "top_10pct": 0.47181008902077154,
+  "top_20pct": 0.7329376854599406,
+  "top_30pct": 0.8486646884272997
+ },
+ "subgroups": {
+  "movement_type": {
+   "Debris flow": {
+    "n": 9681,
+    "auc": 0.9307712497942188
+   },
+   "Earth flow": {
+    "n": 5967,
+    "auc": 0.8751230731720617
+   },
+   "Rock slide": {
+    "n": 9202,
+    "auc": 0.8767843199608905
+   },
+   "Complex": {
+    "n": 6933,
+    "auc": 0.8968073018108343
+   },
+   "Unknown type": {
+    "n": 15409,
+    "auc": 0.8529794410346117
+   }
+  },
+  "mapping_confidence": {
+   "High": {
+    "n": 12409,
+    "auc": 0.9070136558292469
+   },
+   "Moderate": {
+    "n": 17083,
+    "auc": 0.8958423314208821
+   },
+   "Low": {
+    "n": 4160,
+    "auc": 0.8626834699634006
+   }
+  },
+  "deposit_size": {
+   "0.09-0.3 ha": {
+    "n": 11142,
+    "auc": 0.8926043153643193
+   },
+   "0.3-1 ha": {
+    "n": 12913,
+    "auc": 0.8928561640210917
+   },
+   "1-5 ha": {
+    "n": 14136,
+    "auc": 0.8891351217519533
+   },
+   ">5 ha": {
+    "n": 11036,
+    "auc": 0.8506936470453148
+   }
+  }
+ },
+ "conformal": {
+  "target_coverage": 0.9,
+  "spatial_cv": {
+   "coverage": 0.8992049825219893,
+   "single_label_share": 0.7488734674517163
+  },
+  "recent_test": {
+   "coverage": 0.883843717001056,
+   "coverage_landslide": 0.8516320474777448,
+   "coverage_non_landslide": 0.8908156711624919,
+   "single_label_share": 0.7734952481520592,
+   "uncertain_share": 0.22650475184794086,
+   "empty_share": 0.0
+  }
+ },
+ "recent_year_range": [
+  2010,
+  2023
+ ],
+ "calibration_mae": 0.003959905413598093
+}
+                                 cv_auc   cv_sd  n_features  recent_auc
+all features (spatial CV)        0.8770  0.0165        25.0      0.8350
+all features (random CV, leaky)  0.8913  0.0019        25.0      0.8410
+slope only                       0.7329  0.0294         1.0      0.7714
+coarse context only (450 m+)     0.8641  0.0160        13.0      0.8172
+add: basic terrain               0.7692  0.0271         4.0      0.8076
+drop: basic terrain              0.8643  0.0170        21.0      0.8374
+add: curvature                   0.8123  0.0212         7.0      0.8100
+drop: curvature                  0.8756  0.0161        22.0      0.8335
+add: multi-scale relief          0.8736  0.0168        14.0      0.8337
+drop: multi-scale relief         0.8438  0.0196        18.0      0.8241
+add: hydrology                   0.8751  0.0161        18.0      0.8324
+drop: hydrology                  0.8753  0.0164        21.0      0.8402
+add: land cover                  0.8770  0.0165        25.0      0.8350
+drop: land cover                 0.8751  0.0161        18.0      0.8324
+top SHAP ['roughness_150m', 'slope_mean_450m', 'tpi_450m', 'relief_450m', 'tpi_1530m', 'elevation', 'relief_1530m', 'slope']

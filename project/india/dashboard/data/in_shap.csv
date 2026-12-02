@@ -1,0 +1,25 @@
+feature,code,mean_abs_shap
+Distance to road,dist_road,1.696
+Mean annual rainfall,rainfall,0.9328
+Terrain roughness,roughness,0.5597
+Slope,slope,0.4922
+Distance to active fault,dist_fault,0.459
+Local relief,relief,0.4441
+Seismic zone,seismic_zone,0.3594
+Elevation,elevation,0.3362
+Earthquake density,eq_density,0.3311
+Distance to river,dist_stream,0.2403
+Distance to lineament,dist_lineament,0.17
+Tree cover,lc_tree,0.1076
+Geological age,geology_age,0.0942
+Topographic wetness,twi,0.0901
+Topographic position,tpi,0.0843
+Stream power,spi,0.0754
+Aspect (east-west),aspect_sin,0.0659
+Aspect (north-south),aspect_cos,0.0635
+Built-up land,lc_built,0.0566
+Lithology,lithology,0.0496
+Bare land,lc_bare,0.0468
+Plan curvature,plan_curvature,0.0462
+Profile curvature,profile_curvature,0.0405
+Cropland,lc_crop,0.0311

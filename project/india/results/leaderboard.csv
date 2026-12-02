@@ -1,0 +1,7 @@
+model,label,cv_auc,cv_auc_sd,hilly_auc,hilly_auc_sd,pr_auc,brier,pooled_auc,pooled_hilly_auc,selected
+stacked_ensemble,Stacked ensemble,0.969468,0.003801,0.954653,0.009021,0.921658,0.060823,0.969402,0.955627,True
+lightgbm,LightGBM,0.968716,0.003937,0.953404,0.009064,0.920899,0.065418,0.968762,0.954434,False
+random_forest,Random forest,0.96777,0.004297,0.952345,0.009802,0.914123,0.06485,0.968086,0.953877,False
+cascade_nn,Cascade neural network,0.964612,0.003825,0.949832,0.009171,0.915637,0.0671,0.96471,0.951086,False
+logistic,Logistic regression,0.952633,0.005031,0.935266,0.010733,0.891048,0.079351,0.952279,0.936422,False
+slope_baseline,Slope baseline,0.670396,0.051715,0.499008,0.053774,0.406796,0.230457,0.66555,0.49075,False

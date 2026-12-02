@@ -1,0 +1,86 @@
+{
+  "all features (spatial CV)": {
+    "cv_auc": 0.876960566144691,
+    "cv_sd": 0.016486969575081906,
+    "n_features": 25,
+    "recent_auc": 0.8350104534132251
+  },
+  "all features (random CV, leaky)": {
+    "cv_auc": 0.8913172824916419,
+    "cv_sd": 0.0018957338087347776,
+    "n_features": 25,
+    "recent_auc": 0.8409947227892032
+  },
+  "slope only": {
+    "cv_auc": 0.73287615896406,
+    "cv_sd": 0.029406280536576717,
+    "n_features": 1,
+    "recent_auc": 0.7713980511102344
+  },
+  "coarse context only (450 m+)": {
+    "cv_auc": 0.8640591677217093,
+    "cv_sd": 0.016019839120570364,
+    "n_features": 13,
+    "recent_auc": 0.8171548420171945
+  },
+  "add: basic terrain": {
+    "cv_auc": 0.7692252958739096,
+    "cv_sd": 0.02710480461696601,
+    "n_features": 4,
+    "recent_auc": 0.8076486204734432
+  },
+  "drop: basic terrain": {
+    "cv_auc": 0.8642851038672787,
+    "cv_sd": 0.017046045404584615,
+    "n_features": 21,
+    "recent_auc": 0.8373946320722534
+  },
+  "add: curvature": {
+    "cv_auc": 0.8123438034682235,
+    "cv_sd": 0.021180814386979444,
+    "n_features": 7,
+    "recent_auc": 0.8100461398603798
+  },
+  "drop: curvature": {
+    "cv_auc": 0.875637137030002,
+    "cv_sd": 0.016073834214205388,
+    "n_features": 22,
+    "recent_auc": 0.8335201035240485
+  },
+  "add: multi-scale relief": {
+    "cv_auc": 0.873575590947951,
+    "cv_sd": 0.01676144255557884,
+    "n_features": 14,
+    "recent_auc": 0.8336649457127664
+  },
+  "drop: multi-scale relief": {
+    "cv_auc": 0.8438179239781863,
+    "cv_sd": 0.019647507319526743,
+    "n_features": 18,
+    "recent_auc": 0.8240519983457498
+  },
+  "add: hydrology": {
+    "cv_auc": 0.8750751425058286,
+    "cv_sd": 0.016062388052699897,
+    "n_features": 18,
+    "recent_auc": 0.8324299754721188
+  },
+  "drop: hydrology": {
+    "cv_auc": 0.8752882554255574,
+    "cv_sd": 0.01641095113044793,
+    "n_features": 21,
+    "recent_auc": 0.8401561627492573
+  },
+  "add: land cover": {
+    "cv_auc": 0.876960566144691,
+    "cv_sd": 0.016486969575081906,
+    "n_features": 25,
+    "recent_auc": 0.8350104534132251
+  },
+  "drop: land cover": {
+    "cv_auc": 0.8750751425058286,
+    "cv_sd": 0.016062388052699897,
+    "n_features": 18,
+    "recent_auc": 0.8324299754721188
+  }
+}

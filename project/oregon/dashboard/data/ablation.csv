@@ -1,0 +1,15 @@
+config,cv_auc,recent_auc,n_features,kind
+all features (spatial CV),0.876961,0.83501,25,control
+"all features (random CV, leaky)",0.891317,0.840995,25,control
+slope only,0.732876,0.771398,1,control
+coarse context only (450 m+),0.864059,0.817155,13,control
+add: basic terrain,0.769225,0.807649,4,add
+drop: basic terrain,0.864285,0.837395,21,drop
+add: curvature,0.812344,0.810046,7,add
+drop: curvature,0.875637,0.83352,22,drop
+add: multi-scale relief,0.873576,0.833665,14,add
+drop: multi-scale relief,0.843818,0.824052,18,drop
+add: hydrology,0.875075,0.83243,18,add
+drop: hydrology,0.875288,0.840156,21,drop
+add: land cover,0.876961,0.83501,25,add
+drop: land cover,0.875075,0.83243,18,drop
